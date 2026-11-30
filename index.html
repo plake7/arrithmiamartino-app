@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050b17"><meta name="color-scheme" content="dark"><meta name="application-name" content="ریتم قلب"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ریتم قلب"><meta name="format-detection" content="telephone=no"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><title>شبیه ساز آریتمی های قلبی</title><style>
+:root{--gr:230,194,118;--bg:#050b17;--g1:rgba(139,92,246,.28);--g2:rgba(34,211,238,.20);--card:rgba(15,26,50,.78);--card2:rgba(31,46,84,.66);--line:rgba(125,160,255,.20);--txt:#dfeaff;--h:#f1f6ff;--muted:#90a6cc;--accent:#22d3ee;--accent2:#8b5cf6;--gold:#e6c276;--capfill:#0b1530;--ecg:#34f5c5;--cbg:#030712;--navbg:rgba(8,14,30,.92);--u0:#22c55e;--u1:#f59e0b;--u2:#fb7185;--u3:#f43f5e;--good:#064e3b;--bad:#4c0519;--shadow:0 10px 30px rgba(0,0,0,.45)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--txt);font-family:"Vazirmatn","IRANSans","Segoe UI",Tahoma,system-ui,-apple-system,Roboto,sans-serif;background-color:var(--bg);background-image:radial-gradient(900px 480px at 85% -8%,var(--g1),transparent),radial-gradient(800px 480px at 0% 0%,var(--g2),transparent);background-attachment:fixed;min-height:100vh;touch-action:manipulation;overscroll-behavior-y:none}
+header{padding:calc(40px + env(safe-area-inset-top)) 12px 6px;text-align:center}
+.sarlowh{position:relative;max-width:440px;margin:0 auto;padding:12px 30px 12px;border:1px solid rgba(var(--gr),.34);border-radius:24px;background:var(--card);background-color:var(--capfill);
+ box-shadow:inset 0 0 0 5px var(--capfill),inset 0 0 0 6px rgba(var(--gr),.18),inset 0 2px 10px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.30),0 12px 28px rgba(0,0,0,.38),0 0 26px rgba(var(--gr),.09);
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.og{color:rgb(var(--gr));opacity:.58;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6)) drop-shadow(0 0 5px rgba(var(--gr),.28))}
+.cap{position:absolute;top:-34px;left:50%;-webkit-transform:translateX(-50%);transform:translateX(-50%);width:176px;height:38px;pointer-events:none}
+.fl{position:absolute;width:34px;height:34px}
+.fl.tl{top:7px;left:7px}.fl.tr{top:7px;right:7px;-webkit-transform:scaleX(-1);transform:scaleX(-1)}.fl.bl{bottom:7px;left:7px;-webkit-transform:scaleY(-1);transform:scaleY(-1)}.fl.br{bottom:7px;right:7px;-webkit-transform:scale(-1,-1);transform:scale(-1,-1)}
+.heartw{position:relative;width:98px;height:98px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+.shams{position:absolute;top:0;left:0;width:100%;height:100%}
+.spin{animation:rot 70s linear infinite;transform-origin:0 0;-webkit-transform-origin:0 0}.spin2{animation:rot 120s linear infinite reverse;transform-origin:0 0;-webkit-transform-origin:0 0}
+@keyframes rot{to{transform:rotate(360deg)}}
+@-webkit-keyframes rot{to{-webkit-transform:rotate(360deg)}}
+.heart{width:42px;height:42px;position:relative;z-index:1;filter:drop-shadow(0 0 10px var(--accent));animation:beat 1.1s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.1)}60%{transform:scale(1)}}
+.credit{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 2px;font-size:12.5px}
+.credit .cl{color:var(--muted);font-size:11.5px}.credit b{color:var(--gold);font-weight:800;text-shadow:0 1px 1px rgba(0,0,0,.45)}
+.orn{width:44px;height:11px;flex:none}.orn.m{-webkit-transform:scaleX(-1);transform:scaleX(-1)}
+h1{margin:2px 0 0;font-size:22px;font-weight:800;color:var(--gold);background-image:linear-gradient(90deg,var(--gold),var(--accent) 55%,var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-align:center}
+.dv{width:min(230px,72%);height:14px;margin:4px auto 0;display:block}
+.tag{font-size:11.5px;color:var(--muted);margin-top:3px}
+.ecgline{width:min(300px,90%);height:38px;display:block;margin:3px auto 0;overflow:visible}
+.ecgline .ln{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.inst{display:none;align-items:center;gap:8px;margin:10px 10px 0;padding:10px 12px;border:1px solid rgba(var(--gr),.4);border-radius:14px;background:var(--card);font-size:12.5px;line-height:1.7}
+.inst span{flex:1}.inst button{width:auto;padding:6px 12px;font-size:12.5px}.inst #instb{background:var(--accent);color:#fff;border:none}
+main{padding:10px 10px calc(96px + env(safe-area-inset-bottom));max-width:820px;margin:auto}
+button,select{width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:14px;font-family:inherit;-webkit-appearance:none;appearance:none;transition:.18s}
+select{font-size:16px;padding:8px 10px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:14px 50%,19px 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-left:30px}
+button:active{-webkit-transform:scale(.97);transform:scale(.97)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-top:10px;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.card h2:before,.qcard h2:before{content:"❦";color:rgb(var(--gr));opacity:.7;margin-left:6px;font-size:13px}
+.monitor{padding:10px;position:relative;overflow:hidden;margin-top:0}
+.monitor:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--uc,var(--accent))}
+.monitor.u0{--uc:var(--u0)}.monitor.u1{--uc:var(--u1)}.monitor.u2{--uc:var(--u2)}.monitor.u3{--uc:var(--u3);box-shadow:0 0 0 1px var(--u3),0 0 26px -6px var(--u3)}.monitor.ux{--uc:var(--accent2)}
+.mtop{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.mname{flex:1;font-weight:800;font-size:15px;color:var(--h)}
+.pill{font-size:11px;padding:3px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill:empty{display:none}
+.pill.u0{color:var(--u0);border-color:var(--u0);background:color-mix(in srgb,var(--u0) 20%,transparent)}
+.pill.u1{color:var(--u1);border-color:var(--u1);background:color-mix(in srgb,var(--u1) 20%,transparent)}
+.pill.u2{color:var(--u2);border-color:var(--u2);background:color-mix(in srgb,var(--u2) 20%,transparent)}
+.pill.u3{color:var(--u3);border-color:var(--u3);background:color-mix(in srgb,var(--u3) 22%,transparent);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.55}}
+.hrbox{display:flex;align-items:baseline;gap:3px;direction:ltr;font-family:ui-monospace,Menlo,Consolas,monospace}
+.hrbox b{font-size:26px;color:var(--ecg);text-shadow:0 0 10px var(--ecg);min-width:30px;text-align:center}
+.hrbox small{font-size:10px;color:var(--muted)}
+.cwrap{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--cbg)}
+canvas{width:100%;height:170px;display:block}
+.scan{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px)}
+.ctl-row{display:flex;gap:8px;margin-top:8px}.ctl-row>*{flex:1;min-width:0}.ctl{padding:8px;font-size:12.5px}
+.sub{color:var(--muted);font-size:12px;margin-top:8px}
+.sec{display:none}.sec.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.chips{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px;padding-bottom:2px}
+.chip{white-space:nowrap;width:auto;padding:6px 13px;border-radius:999px;font-size:12px;color:var(--muted)}
+.chip.active{background:var(--accent);background-image:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.row2{display:flex;gap:8px;margin-top:8px;align-items:center}.row2>*{flex:1;min-width:0}
+.lv0{flex:2;color:var(--muted);font-size:12px;display:flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+.tab{white-space:nowrap;width:auto;padding:7px 13px;border-radius:999px;font-size:12px;color:var(--muted)}
+.tab.active{background:var(--accent);background-image:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:700;border-color:transparent}
+.panel{display:none}.panel.active{display:block;animation:fade .3s}
+h2{font-size:15px;margin:5px 0;color:var(--h)}h3{font-size:13.5px;margin:10px 0 6px;color:var(--accent)}p,li{line-height:1.9;font-size:13.5px;color:var(--txt)}ul{padding-right:18px;margin:5px 0}
+.gl{padding-right:20px;margin:6px 0}.gl li{margin-bottom:4px}
+.src{color:var(--muted);font-size:11.5px;margin-top:8px}.note{color:var(--muted);font-size:12.5px}
+.lv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px;box-shadow:var(--shadow)}
+.lvh{display:flex;justify-content:space-between;font-size:13px;margin-top:8px;color:var(--h)}
+.bar{height:8px;background:var(--card2);border-radius:999px;overflow:hidden;margin:5px 0}.bar i{display:block;height:100%;border-radius:999px;transition:width .6s}
+.obj{margin:4px 0;font-size:12.5px;color:var(--muted)}
+.rl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.rb,.mini{width:auto;padding:7px 12px;font-size:12.5px;border-radius:11px;color:var(--accent)}
+.rb.u2,.rb.u3{border-color:var(--u3)}
+.mini{background:var(--accent);background-image:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;margin-top:6px}.mini.dng{background:#be123c}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px;box-shadow:var(--shadow)}
+.opt{display:block;text-align:right;margin-top:7px;line-height:1.75;border-radius:13px}
+.opt.good{background:var(--good);border-color:#22c55e}.opt.bad{background:var(--bad);border-color:#ef4444}
+.okt{color:var(--u0);font-weight:700}.badt{color:var(--u3);font-weight:700}
+.pgtop{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.ring{width:92px;height:92px;flex:none;-webkit-transform:rotate(-90deg);transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7}.rbg{stroke:var(--card2)}.rfg{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .8s}
+.ring text{-webkit-transform:rotate(90deg);transform:rotate(90deg);transform-origin:40px 40px;fill:var(--h);font-size:15px;font-weight:800;stroke:none}
+.stats{display:flex;gap:8px;flex:1}.stats div{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center}
+.stats b{display:block;font-size:17px;color:var(--accent)}.stats span{font-size:11px;color:var(--muted)}
+.profile-card{background:var(--card);background-image:linear-gradient(145deg,var(--card),var(--card2));border:1px solid rgba(var(--gr),.38);border-radius:22px;padding:14px;margin-top:10px;box-shadow:var(--shadow),inset 0 1px 0 rgba(var(--gr),.12)}
+.profile-top{display:flex;gap:12px;align-items:center}
+.avatar{width:72px;height:72px;min-width:72px;border-radius:50%;object-fit:cover;border:2px solid rgba(var(--gr),.7);box-shadow:0 0 0 4px rgba(var(--gr),.16),0 4px 10px rgba(0,0,0,.35)}
+.profile-name{margin:0;font-size:16px;color:var(--h)}.profile-role{color:var(--gold);font-size:12.5px;margin-top:3px}.profile-city{color:var(--muted);font-size:12px;margin-top:3px}
+.profile-bio h3{margin:14px 0 6px}
+.contacts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.contacts a{display:block;background:var(--card2);border:1px solid var(--line);color:var(--accent);padding:10px 12px;border-radius:12px;font-size:13px;text-decoration:none;direction:ltr;text-align:left}
+.chatlog{min-height:120px;max-height:46vh;overflow-y:auto;-webkit-overflow-scrolling:touch;margin:8px 0;padding:6px;border:1px solid var(--line);border-radius:14px;background:rgba(3,7,18,.4)}
+.msg{white-space:pre-wrap;line-height:1.85;font-size:13.5px;padding:9px 12px;border-radius:14px;margin:6px 0;max-width:92%}
+.msg.me{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;margin-right:0;margin-left:auto;border-bottom-right-radius:4px}
+.msg.bot{background:var(--card2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.err{border-color:var(--u3);color:var(--u2)}
+.connrow{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.aistat{flex:1;min-width:140px;font-size:12.5px;line-height:1.7;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--muted);word-break:break-word}
+.aistat.ok{color:var(--u0);border-color:var(--u0);background:color-mix(in srgb,var(--u0) 14%,transparent)}
+.aistat.err{color:var(--u2);border-color:var(--u3);background:color-mix(in srgb,var(--u3) 14%,transparent)}
+.aistat.wait{color:var(--u1);border-color:var(--u1)}
+.inp{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:16px;font-family:inherit;-webkit-appearance:none;appearance:none}
+.inp::placeholder{color:var(--muted);opacity:.7}
+.lbl{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+summary{cursor:pointer;font-weight:700;color:var(--h);font-size:14px}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--navbg);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid rgba(var(--gr),.28)}
+.nv{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 1px;border:none;background:transparent;color:var(--muted);border-radius:12px;position:relative}
+.nv .ic{font-size:18px;transition:.2s}.nv .lb{font-size:10px}
+.nv.active{color:var(--accent);background:rgba(120,160,255,.12);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.nv.active .ic{-webkit-transform:translateY(-2px) scale(1.12);transform:translateY(-2px) scale(1.12)}
+.nv.active:before{content:"";position:absolute;top:-7px;left:25%;right:25%;height:3px;border-radius:0 0 4px 4px;background:var(--accent);background-image:linear-gradient(90deg,rgba(var(--gr),.8),var(--accent))}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="flw" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width=".9"><path d="M2 38 C2 20 14 6 36 2"/><path d="M8 32 C8 23 15 16 24 14 C31 13 33 20 27 21 C23 22 22 18 25 18"/><path d="M3 22 C3 16 7 12 13 11 C18 10 19 16 14 16"/><path d="M14 36 C18 30 22 28 28 28 C32 28 32 33 28 33"/></g></defs></svg><header><div class="sarlowh"><svg class="cap og" viewBox="0 0 176 38" aria-hidden="true"><path d="M0 37 H48 C68 37 78 22 88 5 C98 22 108 37 128 37 H176" fill="var(--capfill)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M28 37 C28 30 35 27 39 31 C42 34 38 37 35 35 M148 37 C148 30 141 27 137 31 C134 34 138 37 141 35" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width=".9"/><path d="M34 37 C54 37 74 30 88 14 C102 30 122 37 142 37" fill="none" stroke="currentColor" stroke-width=".7" opacity=".7"/><path d="M88 1 C92 5 92 9 88 13 C84 9 84 5 88 1Z" fill="currentColor"/></svg><svg class="fl og tl" viewBox="0 0 40 40" aria-hidden="true"><use href="#flw" xlink:href="#flw"/></svg><svg class="fl og tr" viewBox="0 0 40 40" aria-hidden="true"><use href="#flw" xlink:href="#flw"/></svg><svg class="fl og bl" viewBox="0 0 40 40" aria-hidden="true"><use href="#flw" xlink:href="#flw"/></svg><svg class="fl og br" viewBox="0 0 40 40" aria-hidden="true"><use href="#flw" xlink:href="#flw"/></svg><div class="heartw"><svg class="shams og" viewBox="-50 -50 100 100" aria-hidden="true"><defs><path id="pa" d="M0 -14 C7 -24 7 -36 0 -46 C-7 -36 -7 -24 0 -14Z"/><path id="pb" d="M0 -15 C4 -21 4 -28 0 -34 C-4 -28 -4 -21 0 -15Z"/></defs><g fill="none" stroke-width=".8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><g class="spin2"><use href="#pb" xlink:href="#pb" transform="rotate(22.5)"/><use href="#pb" xlink:href="#pb" transform="rotate(67.5)"/><use href="#pb" xlink:href="#pb" transform="rotate(112.5)"/><use href="#pb" xlink:href="#pb" transform="rotate(157.5)"/><use href="#pb" xlink:href="#pb" transform="rotate(202.5)"/><use href="#pb" xlink:href="#pb" transform="rotate(247.5)"/><use href="#pb" xlink:href="#pb" transform="rotate(292.5)"/><use href="#pb" xlink:href="#pb" transform="rotate(337.5)"/></g><g class="spin"><use href="#pa" xlink:href="#pa" transform="rotate(0)"/><use href="#pa" xlink:href="#pa" transform="rotate(45)"/><use href="#pa" xlink:href="#pa" transform="rotate(90)"/><use href="#pa" xlink:href="#pa" transform="rotate(135)"/><use href="#pa" xlink:href="#pa" transform="rotate(180)"/><use href="#pa" xlink:href="#pa" transform="rotate(225)"/><use href="#pa" xlink:href="#pa" transform="rotate(270)"/><use href="#pa" xlink:href="#pa" transform="rotate(315)"/></g><path d="M-46 10 C-49 -16 -28 -42 0 -47 M46 10 C49 -16 28 -42 0 -47" opacity=".8"/><path d="M-46 10 C-45 18 -38 22 -34 18 C-31 14 -35 11 -37 13 M46 10 C45 18 38 22 34 18 C31 14 35 11 37 13" opacity=".8"/></g></svg><svg class="heart" viewBox="0 0 24 24"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="0.5" stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path fill="url(#hg)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/><path fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" d="M5 11.5h4l1.3-2.8 2.2 5.6 1.5-3.8H19"/></svg></div><div class="credit"><svg class="orn og" viewBox="0 0 70 14" aria-hidden="true"><path d="M0 7 H44 C50 7 52 1.5 47.5 1.5 C43 1.5 43 8 49 10 C55 12 60 8 62 7 H70" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"/><path d="M64 7 C66 4 68 4 70 7 C68 10 66 10 64 7Z" fill="currentColor"/></svg><span class="cl">طراح و سازنده</span><b>دکتر مهدی همتی</b><svg class="orn og m" viewBox="0 0 70 14" aria-hidden="true"><path d="M0 7 H44 C50 7 52 1.5 47.5 1.5 C43 1.5 43 8 49 10 C55 12 60 8 62 7 H70" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"/><path d="M64 7 C66 4 68 4 70 7 C68 10 66 10 64 7Z" fill="currentColor"/></svg></div><h1 id="ttl"></h1><svg class="dv og" viewBox="0 0 220 14" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width=".9"><path id="dh" d="M0 7 C30 7 50 7 74 7 C86 7 90 0 98 3 C104 5 100 11 94 9 C89 7 92 4 95 5"/><use href="#dh" xlink:href="#dh" transform="translate(220 0) scale(-1 1)"/></g><path d="M110 1 C115 5 115 9 110 13 C105 9 105 5 110 1Z" fill="currentColor"/></svg><div class="tag">آموزش تعاملی آریتمی‌ها بر پایهٔ استراتژی آموزشی SPICES</div><svg class="ecgline" viewBox="0 0 340 46" aria-hidden="true"><defs><linearGradient id="eg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="340" y2="0"><stop offset="0" stop-color="#22d3ee" stop-opacity="0"/><stop offset=".2" stop-color="#22d3ee" stop-opacity=".8"/><stop offset=".8" stop-color="#22d3ee" stop-opacity=".8"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient><filter id="eb" x="-10%" y="-80%" width="120%" height="260%"><feGaussianBlur stdDeviation="3.2"/></filter></defs><path class="ln" d="M0 28 H80 l8-5 l8 5 H118 l5 8 l9-34 l9 40 l6-14 H178 q10-14 20 0 H340" stroke="#22d3ee" stroke-width="6" opacity=".28" filter="url(#eb)"/><path class="ln" d="M0 28 H80 l8-5 l8 5 H118 l5 8 l9-34 l9 40 l6-14 H178 q10-14 20 0 H340" stroke="url(#eg)" stroke-width="1.6"/></svg></div></header><div class="inst" id="inst"><span id="instt"></span><button id="instb">نصب</button><button id="instx" aria-label="بستن">✕</button></div>
+<main>
+<div class="monitor card" id="mon">
+<div class="mtop"><div class="mname" id="mname"></div><span class="pill" id="upill"></span><div class="hrbox"><b id="mhr">--</b><small>bpm</small></div></div>
+<div class="cwrap"><canvas id="c" width="720" height="180"></canvas><div class="scan"></div></div>
+<div class="ctl-row"><button class="ctl" id="pp">⏸ توقف</button><button class="ctl" id="sd">🔊 صدا روشن</button></div>
+<div id="v" class="sub"></div></div>
+<section class="sec active" id="s-learn">
+<div class="chips" id="chips"></div>
+<div class="row2"><select id="r"></select><button id="rnd" class="mini" style="margin:0">ریتم تصادفی</button></div>
+<div class="row2"><span class="lv0" id="lvl"></span><button id="star" class="rb">☆ نشانه‌گذاری</button>
+<select id="conf" class="rb"><option value="0">اطمینان من؟</option><option value="1">کم</option><option value="3">متوسط</option><option value="4">زیاد</option></select></div>
+<div class="card"><div class="tabs" id="t"></div><div id="p"></div></div>
+</section>
+<section class="sec" id="s-path"></section>
+<section class="sec" id="s-cases"></section>
+<section class="sec" id="s-quiz"></section>
+<section class="sec" id="s-ai"></section>
+<section class="sec" id="s-prog"></section>
+<section class="sec" id="s-about"></section>
+</main>
+<nav class="bnav" id="nav"></nav><script>
+const R={
+nsr:{n:"ریتم سینوسی طبیعی",g:"سینوسی",hr:"۶۰–۱۰۰",reg:1,p:1,qrs:"باریک",d:"P قبل از هر QRS، RR منظم، QRS باریک.",a:["ریتم منظم سینوسی است.","هر P به یک QRS هدایت می‌شود.","PR و QRS طبیعی‌اند."],s:["معمولاً بدون علامت","ضربان طبیعی"],e:["وضعیت طبیعی","استرس، تب، فعالیت بدنی"],t:["درمان خاص لازم نیست","در صورت علائم، علت را بررسی کنید"],src:"اصول ECG"},
+sbrady:{n:"برادی‌کاردی سینوسی",g:"سینوسی",hr:"کمتر از ۶۰",reg:1,p:1,qrs:"باریک",d:"ریتم سینوسی با HR کمتر از ۶۰.",a:["P منظم و قبل از QRS","RR منظم","اگر علامت یا ناپایداری وجود دارد، برادی‌کاردی علامت‌دار است"],s:["سرگیجه، خستگی","سنکوپ، افت فشار، درد قفسه، تغییر هوشیاری"],e:["ورزشکار سالم و خواب","بتابلاکر، کانال‌بلاکر، دیگوکسین","هیپوکسی، هیپوتیروئیدی، هیپوترمی، انفارکتوس تحتانی"],t:["بی‌علامت: پایش و بررسی علت","علامت‌دار: مانیتور، IV، ECG ۱۲ لیدی، اکسیژن در هیپوکسی","آتروپین ۱ mg وریدی، تکرار هر ۳–۵ دقیقه، حداکثر ۳ mg","عدم پاسخ: پیس ترانس‌کوتانئوس، یا انفوزیون دوپامین ۵–۲۰ mcg/kg/min یا اپی‌نفرین ۲–۱۰ mcg/min","آتروپین در بلوک‌های زیر گره AV ممکن است بی‌اثر باشد"],src:"AHA 2025 Bradycardia Algorithm"},
+stachy:{n:"تاکی‌کاردی سینوسی",g:"سینوسی",hr:"بیش از ۱۰۰",reg:1,p:1,qrs:"باریک",d:"ریتم سینوسی با HR بیش از ۱۰۰.",a:["P قبل از هر QRS","RR منظم، شروع و پایان تدریجی","QRS باریک"],s:["تپش قلب","اضطراب، تنگی نفس"],e:["تب، کم‌آبی، درد، اضطراب","هیپوکسی، کم‌خونی، تیروتوکسیکوز","شوک، مسمومیت، داروها"],t:["درمان علت زمینه‌ای، نه خود ضربان","مایع در هیپوولمی","کنترل درد، تب، اضطراب و هیپوکسی"],src:"اصول ECG و ACLS"},
+sarr:{n:"آریتمی سینوسی",g:"سینوسی",hr:"متغیر",reg:0,p:1,qrs:"باریک",d:"نامنظمی RR با حفظ P-QRS طبیعی.",a:["P قبل از هر QRS","RR متغیر و اغلب همراه تنفس","تفاوت PP بیش از ۰٫۱۶ ثانیه (معیار رایج)"],s:["معمولاً بدون علامت"],e:["تنفس طبیعی (به‌ویژه جوانان)","تون واگال","داروها یا بیماری قلبی در موارد نادر"],t:["معمولاً درمان لازم نیست"],src:"اصول ECG"},
+spause:{n:"توقف سینوسی / SA block",g:"سینوسی",hr:"متغیر",reg:0,p:1,qrs:"باریک",d:"وقفه در P-QRS-T بدون ضربان فرار فوری.",a:["وقفه ناگهانی در فعالیت سینوسی","نبود P در زمان توقف","در SA block، طول وقفه ضریبی از PP پایه است"],s:["سرگیجه، سنکوپ","خستگی، افت فشار"],e:["بیماری گره سینوسی","بتابلاکر، کانال‌بلاکر، دیگوکسین","ایسکمی، فیبروز، تون واگال بالا"],t:["بی‌علامت: پایش","علامت‌دار: مانیتور و اصلاح علل برگشت‌پذیر","آتروپین ۱ mg طبق الگوریتم برادی‌کاردی","پیس موقت یا دائم در موارد مداوم یا علامت‌دار"],src:"AHA 2025 Bradycardia Algorithm"},
+sss:{n:"سندرم گره سینوسی بیمار",g:"سینوسی",hr:"متغیر",reg:0,p:1,qrs:"باریک",d:"برادی‌کاردی، توقف سینوسی و گاهی حمله‌های تاکی‌آریتمی (برادی-تاکی).",a:["برادی‌کاردی یا توقف سینوسی","ممکن است AF یا فلاتر متناوب دیده شود","پاسخ ضعیف ضربان به فعالیت"],s:["سنکوپ، سرگیجه","خستگی، تپش قلب"],e:["فیبروز گره سینوسی","ایسکمی، داروها","بیماری‌های انفیلتراتیو"],t:["بررسی و قطع داروهای مؤثر","پیس‌میکر دائمی در موارد علامت‌دار","درمان تاکی‌آریتمی همراه با حفاظت پیس"],src:"راهنماهای ریتم AHA/ESC"},
+pac:{n:"ضربان دهلیزی زودرس (PAC)",g:"دهلیزی",hr:"متغیر",reg:0,p:1,qrs:"باریک",d:"ضربان زودرس با P متفاوت و QRS معمولاً باریک.",a:["P زودرس با مورفولوژی متفاوت","QRS معمولاً باریک","وقفهٔ پس از آن معمولاً غیرجبرانی"],s:["معمولاً بدون علامت","تپش یا حس ضربان جاافتاده"],e:["استرس، کافئین، الکل","اختلال الکترولیت","بیماری ریوی یا قلبی"],t:["معمولاً درمان لازم نیست","کاهش محرک‌ها و اصلاح الکترولیت","درمان علت زمینه‌ای"],src:"اصول ECG"},
+atach:{n:"تاکی‌کاردی دهلیزی",g:"دهلیزی",hr:"۱۰۰–۲۵۰",reg:1,p:1,qrs:"باریک",d:"تاکی‌کاردی منظم باریک با P غیرسینوسی قبل از QRS.",a:["P با شکل متفاوت از سینوسی","RR معمولاً منظم","QRS باریک؛ ممکن است بلوک AV متغیر باشد"],s:["تپش قلب","سرگیجه، تنگی نفس"],e:["بیماری ساختاری قلب","مسمومیت دیگوکسین","COPD، هیپوکسی، سمپاتیک"],t:["ناپایدار: کاردیوورژن هم‌زمان","پایدار: مانور واگال و آدنوزین ۶ mg سپس ۱۲ mg (گاهی تشخیصی)","سپس کنترل ضربان طبق شرایط و مشاورهٔ تخصصی","بررسی مسمومیت دیگوکسین"],src:"AHA 2025 Tachyarrhythmia Algorithm"},
+aflutter:{n:"فلاتر دهلیزی",g:"دهلیزی",hr:"دهلیزی ۳۰۰؛ بطنی متغیر",reg:1,p:0,qrs:"باریک",d:"موج‌های F اره‌ای (حدود ۲۵۰–۳۵۰/دقیقه) و QRS معمولاً منظم.",a:["موج‌های F اره‌ای در لیدهای تحتانی","نسبت هدایت ثابت یا متغیر (مثلاً ۴:۱)","QRS باریک"],s:["تپش قلب","تنگی نفس، خستگی"],e:["بیماری ساختاری قلب","پس از جراحی قلب","AF، تیروتوکسیکوز، الکل، COPD"],t:["ناپایدار: کاردیوورژن هم‌زمان؛ شوک اول با انرژی ۲۰۰ ژول یا بیشتر ترجیح داده می‌شود","پایدار: کنترل ضربان (بتابلاکر، و در LVEF بالای ۴۰٪ دیلتیازم/وراپامیل)","ضدانعقاد بر پایهٔ ریسک سکته","ابلیشن کاتتر برای فلاتر تیپیک"],src:"ESC 2024 AF Guidelines و AHA 2025"},
+afib:{n:"فیبریلاسیون دهلیزی",g:"دهلیزی",hr:"متغیر",reg:0,p:0,qrs:"باریک",d:"نبود P، خط پایهٔ نامنظم و RR نامنظم.",a:["P سازمان‌یافته دیده نمی‌شود","RR کاملاً نامنظم","QRS معمولاً باریک"],s:["تپش قلب، خستگی","تنگی نفس، درد قفسه","افت فشار یا شوک در ناپایداری"],e:["پرفشاری خون، بیماری دریچه‌ای، نارسایی قلبی","ایسکمی، بیماری ریوی، پرکاری تیروئید","الکل، عفونت، اختلال الکترولیت"],t:["ناپایدار: کاردیوورژن الکتریکی فوری؛ شوک اول با انرژی ۲۰۰ ژول یا بیشتر ترجیح داده می‌شود","پایدار: کنترل ضربان با بتابلاکر یا دیگوکسین (هر LVEF)","دیلتیازم/وراپامیل فقط در LVEF بالای ۴۰٪ (وراپامیل وریدی ۲٫۵–۱۰ mg طی ۵ دقیقه)","ضدانعقاد بر اساس ریسک سکته","چارچوب AF-CARE: مدیریت بیماری‌های همراه، پیشگیری از سکته، کاهش علائم با کنترل ضربان/ریتم، ارزیابی مجدد"],src:"ESC 2024 AF Guidelines و AHA 2025"},
+wAP:{n:"پیس‌میکر دهلیزی سیار",g:"دهلیزی",hr:"۶۰–۱۰۰",reg:0,p:1,qrs:"باریک",d:"حداقل ۳ شکل مختلف P با ضربان زیر ۱۰۰.",a:["P با مورفولوژی متفاوت","PR و RR متغیر","QRS باریک"],s:["معمولاً بدون علامت"],e:["بیماری ریوی مزمن","هیپوکسی","مسمومیت دیگوکسین، تون واگال"],t:["درمان علت زمینه‌ای","معمولاً درمان اختصاصی لازم نیست"],src:"اصول ECG"},
+mat:{n:"تاکی‌کاردی دهلیزی چندکانونی",g:"دهلیزی",hr:"بیش از ۱۰۰",reg:0,p:1,qrs:"باریک",d:"حداقل ۳ شکل P با ضربان بیش از ۱۰۰ و RR نامنظم.",a:["P چندشکل","PR و RR متغیر","QRS باریک"],s:["تنگی نفس","تپش قلب، خستگی"],e:["COPD و هیپوکسی","عفونت و سپسیس، اسیدوز","اختلال الکترولیت، تئوفیلین"],t:["درمان بیماری زمینه‌ای: اکسیژن، درمان COPD یا عفونت","اصلاح پتاسیم و منیزیم","در صورت نیاز کنترل ضربان با انتخاب دقیق دارو و مشاورهٔ تخصصی","کاردیوورژن معمولاً مؤثر نیست"],src:"اصول ECG و ACLS"},
+junc:{n:"ریتم جانکشنال",g:"جانکشنال",hr:"۴۰–۶۰",reg:1,p:0,qrs:"باریک",d:"QRS باریک منظم بدون P یا با P معکوس.",a:["نبود P یا P معکوس قبل/بعد از QRS","QRS باریک","RR منظم"],s:["سرگیجه، خستگی","افت فشار در موارد علامت‌دار"],e:["مسمومیت دیگوکسین","بتابلاکر و کانال‌بلاکر","ایسکمی (به‌ویژه تحتانی)، هیپرکالمی، هیپوکسی"],t:["بی‌علامت: پایش","علامت‌دار: طبق الگوریتم برادی‌کاردی (آتروپین ۱ mg، پیس، دوپامین/اپی‌نفرین)","قطع یا اصلاح عامل مسبب"],src:"AHA 2025 Bradycardia Algorithm"},
+accJ:{n:"جانکشنال شتاب‌یافته",g:"جانکشنال",hr:"۶۰–۱۰۰",reg:1,p:0,qrs:"باریک",d:"ریتم جانکشنال با HR ۶۰–۱۰۰.",a:["QRS باریک و منظم","P معکوس یا نامشخص","HR بالاتر از جانکشنال معمول"],s:["معمولاً خفیف","تپش قلب"],e:["مسمومیت دیگوکسین","ایسکمی، التهاب میوکارد","جراحی قلب، اختلال الکترولیت"],t:["بررسی دیگوکسین و الکترولیت","درمان علت","معمولاً پایش کافی است"],src:"اصول ECG"},
+jTach:{n:"تاکی‌کاردی جانکشنال",g:"جانکشنال",hr:"بیش از ۱۰۰",reg:1,p:0,qrs:"باریک",d:"تاکی‌کاردی منظم باریک با منشأ جانکشنال.",a:["QRS باریک منظم","P معکوس یا پنهان","HR بیش از ۱۰۰"],s:["تپش قلب","سرگیجه، تنگی نفس"],e:["مسمومیت دیگوکسین","ایسکمی، التهاب","سمپاتیک بالا، پس از جراحی قلب"],t:["بررسی مسمومیت دیگوکسین","درمان علت","ناپایدار: کاردیوورژن هم‌زمان","در موارد پایدار، طبق مشاورهٔ تخصصی"],src:"AHA 2025 Tachyarrhythmia Algorithm"},
+avnrt:{n:"AVNRT",g:"جانکشنال",hr:"۱۵۰–۲۵۰",reg:1,p:0,qrs:"باریک",d:"تاکی‌کاردی منظم باریک با مدار برگشتی داخل گره AV.",a:["QRS باریک و بسیار منظم","P اغلب در QRS پنهان یا شبه‌R'","شروع و پایان ناگهانی"],s:["تپش ناگهانی","سرگیجه، اضطراب","درد قفسه یا افت فشار در ناپایداری"],e:["مدار برگشتی در گره AV","کافئین، استرس، کم‌خوابی","بیشتر در افراد بدون بیماری ساختاری"],t:["ناپایدار: کاردیوورژن هم‌زمان","پایدار: مانور واگال","سپس آدنوزین ۶ mg وریدی سریع با فلاش سالین، در صورت نیاز ۱۲ mg","ابلیشن کاتتر برای درمان قطعی"],src:"AHA 2025 Tachyarrhythmia Algorithm"},
+avrt:{n:"AVRT / WPW",g:"جانکشنال",hr:"۱۵۰–۲۵۰",reg:1,p:0,qrs:"باریک یا پهن",d:"تاکی‌کاردی با مدار شامل مسیر جانبی؛ P معکوس کمی بعد از QRS.",a:["QRS باریک (ارتودرومیک) یا پهن (آنتی‌درومیک)","P معکوس بعد از QRS","در ریتم سینوسی WPW ممکن است موج دلتا و PR کوتاه دیده شود"],s:["تپش قلب","سنکوپ، درد قفسه","خطر مرگ ناگهانی در AF با هدایت سریع"],e:["مسیر جانبی مادرزادی","سندرم WPW"],t:["ناپایدار: کاردیوورژن هم‌زمان","AVRT ارتودرومیک پایدار: مانور واگال و آدنوزین","در AF یا تاکی‌کاردی پهن با پیش‌تحریکی: از مهارکننده‌های گره AV (آدنوزین، وراپامیل، دیلتیازم، بتابلاکر، دیگوکسین) پرهیز شود","درمان دارویی با مشاورهٔ تخصصی و ابلیشن مسیر جانبی"],src:"راهنماهای ریتم AHA/ESC"},
+pvc:{n:"ضربان بطنی زودرس (PVC)",g:"بطنی",hr:"متغیر",reg:0,p:1,qrs:"پهن",d:"ضربان زودرس پهن بدون P قبلی.",a:["QRS پهن و زودرس","بدون P قبل از آن","T غالباً در جهت مخالف QRS"],s:["معمولاً بدون علامت","ضربان جاافتاده یا تپش"],e:["استرس، کافئین، الکل","هیپوکالمی، هیپومنیزیمی","ایسکمی، کاردیومیوپاتی"],t:["بی‌علامت: پایش","اصلاح الکترولیت و بررسی بیماری ساختاری","بار زیاد یا علامت‌دار: ارزیابی تخصصی"],src:"اصول ECG"},
+vtMono:{n:"تاکی‌کاردی بطنی مونومورفیک",g:"بطنی",hr:"۱۰۰–۲۵۰",reg:1,p:0,qrs:"پهن",d:"تاکی‌کاردی منظم با QRS پهن و یکنواخت.",a:["QRS پهن و یکشکل","جدایی AV یا نبود P واضح","تا اثبات خلاف، تاکی‌کاردی پهن را VT فرض کنید"],s:["تپش، سنکوپ","درد قفسه، تنگی نفس","ممکن است ناپایدار یا بدون نبض باشد"],e:["اسکار ایسکمیک یا انفارکتوس","کاردیومیوپاتی","اختلال الکترولیت، دارو، سم"],t:["بدون نبض: CPR و دفیبریلاسیون","ناپایدار با نبض: کاردیوورژن هم‌زمان فوری","پایدار: ECG ۱۲ لیدی و مشاورهٔ تخصصی","آمیودارون ۱۵۰ mg طی ۱۰ دقیقه، در صورت عود تکرار، سپس انفوزیون ۱ mg/min تا ۶ ساعت","پروکائین‌آمید ۲۰–۵۰ mg/min تا فروکش آریتمی، افت فشار، پهن‌شدن QRS بیش از ۵۰٪ یا رسیدن به ۱۷ mg/kg؛ در QT طولانی یا نارسایی قلبی پرهیز شود","درمان علل زمینه‌ای"],src:"AHA 2025 Tachyarrhythmia Algorithm"},
+vtPoly:{n:"تاکی‌کاردی بطنی پلی‌مورفیک",g:"بطنی",hr:"۱۰۰–۲۵۰",reg:0,p:0,qrs:"پهن",d:"QRS پهن با شکل متغیر از ضربان به ضربان.",a:["QRS پهن با مورفولوژی متغیر","RR تا حدی نامنظم","اگر QT پایه طولانی است، به Torsades فکر کنید"],s:["سنکوپ","درد قفسه، تنگی نفس","خطر تبدیل به VF"],e:["ایسکمی حاد","QT طولانی","اختلال الکترولیت، دارو، سم"],t:["بدون نبض: CPR و دفیبریلاسیون","ناپایدار: کاردیوورژن/دفیبریلاسیون طبق وضعیت","جست‌وجو و درمان ایسکمی","اگر QT طولانی است مانند Torsades عمل شود و از داروهای طولانی‌کنندهٔ QT مثل آمیودارون پرهیز شود"],src:"AHA 2025 ACLS"},
+torsades:{n:"Torsades de Pointes",g:"بطنی",hr:"متغیر",reg:0,p:0,qrs:"پهن",d:"VT پلی‌مورفیک با پیچش دامنهٔ QRS حول خط پایه همراه QT طولانی.",a:["QRS پهن با دامنهٔ ریز و درشت","اغلب پس از وقفه و QT طولانی شروع می‌شود","ریتم نامنظم"],s:["سنکوپ","تشنج، ایست قلبی"],e:["QT طولانی مادرزادی یا اکتسابی","هیپوکالمی، هیپومنیزیمی","داروهای طولانی‌کنندهٔ QT، برادی‌کاردی"],t:["بدون نبض: CPR و دفیبریلاسیون","ناپایدار با نبض: کاردیوورژن/دفیبریلاسیون طبق پروتکل","منیزیم سولفات ۱–۲ g وریدی (در ناپایداری سریع، مثلاً طی ۲–۳ دقیقه)، سپس انفوزیون ۲–۴ mg/min در صورت نیاز","اصلاح پتاسیم و قطع داروهای طولانی‌کنندهٔ QT","در موارد مقاوم یا وابسته به وقفه: ایزوپروترنول یا پیسینگ با ضربان بالاتر"],src:"StatPearls و مرورهای بالینی"},
+vf:{n:"فیبریلاسیون بطنی",g:"بطنی",hr:"—",reg:0,p:0,qrs:"—",np:1,d:"نوسان آشفته بدون QRS قابل شناسایی. (ضربان سازمان‌یافته ندارد؛ به‌جای بیپ، آلارم سه‌بیپی پخش می‌شود.)",a:["نبود QRS منظم","خط پایهٔ آشفته","بیمار نبض ندارد"],s:["بیهوشی","نبود تنفس طبیعی","ایست قلبی"],e:["ایسکمی یا انفارکتوس حاد","اختلال الکترولیت، سم، هیپوکسی","کاردیومیوپاتی"],t:["CPR فوری با کیفیت بالا","دفیبریلاسیون هرچه زودتر","ادامهٔ الگوریتم ACLS","درمان علل برگشت‌پذیر"],src:"AHA 2025 CPR/ECC"},
+aivR:{n:"ریتم بطنی تسریع‌شده",g:"بطنی",hr:"۴۰–۱۰۰",reg:1,p:0,qrs:"پهن",d:"ریتم بطنی منظم با QRS پهن و ضربان ۴۰–۱۰۰.",a:["QRS پهن و منظم","ضربان کندتر از VT","نبود P یا جدایی AV"],s:["معمولاً بدون علامت","گاهی افت فشار"],e:["رپرفیوژن پس از انفارکتوس","مسمومیت دیگوکسین","کاردیومیوپاتی"],t:["معمولاً خوش‌خیم و گذرا است؛ پایش","درمان علت (ایسکمی، دیگوکسین)","در ناپایداری، طبق پروتکل VT"],src:"AHA 2025 ACLS و مرور AIVR"},
+asystole:{n:"آسیستول",g:"بطنی",hr:"۰",reg:0,p:0,qrs:"—",np:1,d:"خط تقریباً صاف بدون فعالیت الکتریکی قابل شناسایی. (به‌جای بیپ، صدای ممتد شنیده می‌شود.)",a:["نبود QRS","لیدها و کابل‌ها را بررسی کنید (تأیید در دو لید)","بیمار نبض ندارد"],s:["بیهوشی","نبود تنفس","ایست قلبی"],e:["هیپوکسی، هیپرکالمی","هیپوترمی، مسمومیت","بیماری شدید و پایان‌مرحله"],t:["CPR فوری و باکیفیت","اپی‌نفرین ۱ mg هر ۳–۵ دقیقه (تقریباً هر ۲ چرخهٔ CPR)","جست‌وجوی علل برگشت‌پذیر (Hs & Ts)","دفیبریلاسیون اندیکاسیون ندارد"],src:"AHA 2025 ACLS"},
+av1:{n:"بلوک AV درجهٔ ۱",g:"بلوک AV",hr:"معمولاً ۶۰–۱۰۰",reg:1,p:1,qrs:"معمولاً باریک",d:"هر P به QRS می‌رسد، اما PR ثابت و طولانی‌تر از ۰٫۲۰ ثانیه است.",a:["PR ثابت و بیش از ۰٫۲۰ ثانیه","هر P یک QRS دارد","ریتم منظم؛ QRS معمولاً باریک"],s:["معمولاً بدون علامت","در PR بسیار طولانی ممکن است خستگی یا سرگیجه ایجاد شود"],e:["تون واگال بالا، ورزشکاران","بتابلاکر، کانال‌بلاکر، دیگوکسین","ایسکمی، التهاب میوکارد، فیبروز دستگاه هدایتی"],t:["معمولاً درمان اختصاصی لازم نیست","بررسی و تعدیل داروهای مؤثر بر گره AV","پایش پیشرفت به بلوک‌های بالاتر، به‌ویژه با ایسکمی یا QRS پهن"],src:"اصول ECG"},
+mob1:{n:"بلوک AV درجهٔ ۲ نوع I (ونکباخ)",g:"بلوک AV",hr:"متغیر",reg:0,p:1,qrs:"معمولاً باریک",d:"PR به‌تدریج طولانی‌تر می‌شود تا یک P بدون QRS بیفتد؛ سپس چرخه تکرار می‌شود.",a:["طولانی‌شدن تدریجی PR","P بدون QRS در پایان چرخه","گروه‌بندی ضربان‌ها و RR کوتاه‌شونده؛ سطح بلوک معمولاً گره AV"],s:["معمولاً بدون علامت","گاهی سرگیجه یا ضربان جاافتاده"],e:["تون واگال بالا، خواب","بتابلاکر، کانال‌بلاکر، دیگوکسین","انفارکتوس تحتانی، میوکاردیت"],t:["بی‌علامت: درمان خاصی لازم نیست و پایش کافی است","علامت‌دار: طبق ACLS برادی‌کاردی با آتروپین و پیس ترانس‌کوتانئوس","آتروپین ۱ mg وریدی، تکرار هر ۳–۵ دقیقه تا حداکثر ۳ mg","بازبینی داروها و درمان علل برگشت‌پذیر"],src:"Medscape؛ AHA 2025 Bradycardia"},
+mob2:{n:"بلوک AV درجهٔ ۲ نوع II",g:"بلوک AV",hr:"متغیر",reg:0,p:1,qrs:"اغلب پهن",d:"PR در ضربان‌های هدایت‌شده ثابت است و ناگهان یک P بدون QRS می‌افتد.",a:["PR ثابت قبل از ضربان افتاده","افتادن ناگهانی QRS بدون طولانی‌شدن تدریجی PR","اغلب بلوک زیر گره AV و QRS پهن"],s:["سرگیجه، سنکوپ","خستگی، افت فشار","خطر پیشرفت به بلوک کامل"],e:["بیماری سیستم هدایتی زیر گره AV","انفارکتوس قدامی","فیبروز، کاردیومیوپاتی، جراحی قلب"],t:["پدهای پیس ترانس‌کوتانئوس برای همهٔ بیماران، حتی بی‌علامت، آماده شوند","علامت‌دار: آتروپین ۱ mg طبق ACLS ممکن است امتحان شود اما در بلوک زیر گره AV اثر ندارد یا می‌تواند وضعیت را بدتر کند؛ پیس اولویت دارد","پیس‌میکر دائم در Mobitz II اکتسابی بدون علت برگشت‌پذیر، حتی بدون علامت","پیس ترانس‌ونوس در موارد مقاوم یا ناپایدار"],src:"Medscape؛ StatPearls؛ AHA 2025"},
+av21:{n:"بلوک AV درجهٔ ۲ با هدایت ۲:۱",g:"بلوک AV",hr:"بطنی نصف دهلیزی",reg:1,p:1,qrs:"باریک یا پهن",d:"به‌ازای هر دو P فقط یک QRS دیده می‌شود.",a:["هر P دوم هدایت نمی‌شود","PR در ضربان هدایت‌شده ثابت","از روی نوار تنها نمی‌توان همیشه نوع I و II را تفکیک کرد؛ پهنای QRS و سابقه کمک می‌کنند"],s:["برادی‌کاردی علامت‌دار یا بدون علامت","سرگیجه، سنکوپ، افت فشار"],e:["بلوک سطح گره AV یا زیر آن","داروها، ایسکمی، فیبروز","بیماری ساختاری یا جراحی قلب"],t:["در تردید، مانند Mobitz II با احتیاط رفتار کنید و پدهای پیس آماده شود","علامت‌دار: الگوریتم برادی‌کاردی: آتروپین ۱ mg، سپس پیس یا دوپامین/اپی‌نفرین","ارزیابی تخصصی برای پیس‌میکر"],src:"AMBOSS؛ Medscape"},
+av3:{n:"بلوک AV درجهٔ ۳ (کامل)",g:"بلوک AV",hr:"بطنی ۲۰–۴۰ معمولاً",reg:1,p:1,qrs:"باریک یا پهن",d:"دهلیز و بطن مستقل از هم ضربان می‌زنند؛ PP منظم و RR منظم و کندتر.",a:["جدایی AV: P ها هیچ ارتباط ثابتی با QRS ندارند","PP منظم و RR منظم، RR طولانی‌تر","QRS باریک در فرار جانکشنال و پهن در فرار بطنی"],s:["سنکوپ، سرگیجه","تنگی نفس، درد قفسه","افت فشار یا شوک"],e:["انفارکتوس (به‌ویژه تحتانی)","فیبروز دستگاه هدایتی","داروها، بیماری لایم، جراحی قلب، مادرزادی"],t:["علامت‌دار: پیس ترانس‌کوتانئوس درمان انتخابی است و پل به پیس ترانس‌ونوس یا دائم می‌شود","آتروپین ۱ mg ممکن است در بلوک سطح گره AV کمک کند، ولی در بلوک زیر گره AV کم‌اثر است و حتی می‌تواند بدتر کند","دوپامین ۵–۲۰ mcg/kg/min یا اپی‌نفرین ۲–۱۰ mcg/min به‌عنوان پل","پیس‌میکر دائم اگر علت برگشت‌پذیر نیست، حتی بدون علامت"],src:"Medscape؛ StatPearls؛ AHA 2025"},
+escJ:{n:"ضربان فرار جانکشنال",g:"فرار",hr:"۴۰–۶۰",reg:0,p:0,qrs:"باریک",d:"پس از توقف ریتم سینوسی، گره AV با QRS باریک و بدون P ضربان می‌زند.",a:["وقفه پس از ریتم سینوسی","ضربان فرار با QRS باریک","P ندارد یا P معکوس دارد"],s:["سرگیجه، خستگی","سنکوپ در توقف طولانی"],e:["توقف یا بلوک سینوسی","تون واگال، داروها","ایسکمی، مسمومیت دیگوکسین"],t:["ضربان فرار مکانیسم محافظتی است و نباید سرکوب شود","علت زمینه‌ای را درمان کنید","علامت‌دار: طبق الگوریتم برادی‌کاردی"],src:"AHA 2025 Bradycardia؛ اصول ECG"},
+escV:{n:"ریتم فرار بطنی / ایدیوونتریکولار",g:"فرار",hr:"کمتر از ۵۰",reg:1,p:0,qrs:"پهن",d:"ریتم منظم و آهستهٔ بطنی با QRS پهن و بدون P.",a:["ضربان معمولاً کمتر از ۵۰","QRS پهن و بدون P","ریتم منظم؛ گاهی همراه بلوک AV کامل"],s:["سرگیجه، افت فشار","سنکوپ یا کاهش برون‌ده قلبی"],e:["بلوک AV کامل","نارسایی گره‌های بالاتر","ایسکمی، اختلال الکترولیت، دارو"],t:["بی‌علامت: معمولاً درمان لازم نیست؛ اغلب گذرا است","نارسایی برون‌ده: مانند برادی‌کاردی علامت‌دار درمان شود","آتروپین ممکن است ضربان فوق‌بطنی را بالا ببرد و ریتم را بپوشاند","درمان علت و پیس در صورت لزوم"],src:"StatPearls؛ ECG Book؛ Cleveland Clinic"},
+pea:{n:"فعالیت الکتریکی بدون نبض (PEA)",g:"ایست قلبی",hr:"متغیر",reg:1,p:1,qrs:"متغیر",np:1,d:"ریتم الکتریکی سازمان‌یافته روی مانیتور، اما بیمار نبض ندارد.",a:["هر ریتم سازمان‌یافته‌ای می‌تواند PEA باشد","تشخیص با نبود نبض، نه فقط شکل نوار","دفیبریلاسیون اندیکاسیون ندارد"],s:["بیهوشی","نبود تنفس طبیعی و نبض","ایست قلبی"],e:["علل ۵H: هیپوکسی، هیپوولمی، اسیدوز، هیپو/هیپرکالمی، هیپوترمی","علل ۵T: پنوموتوراکس فشاری، تامپوناد، سم، ترومبوز ریوی یا کرونری","علت زمینه‌ای باید فوراً جست‌وجو شود"],t:["CPR فوری با کیفیت بالا","اپی‌نفرین ۱ mg وریدی/IO هر ۳–۵ دقیقه (تقریباً هر دو چرخهٔ CPR)","شناسایی و درمان علل برگشت‌پذیر (Hs & Ts)","دفیبریلاسیون اندیکاسیون ندارد؛ آتروپین از ACLS حذف شده است"],src:"AHA 2025 Part 9؛ StatPearls"},
+bigem:{n:"بایجمینی بطنی",g:"بطنی",hr:"متغیر",reg:1,p:1,qrs:"متناوب باریک و پهن",d:"هر ضربان طبیعی با یک PVC دنبال می‌شود.",a:["الگوی یک طبیعی، یک PVC","PVC زودرس و پهن","نبض ممکن است کم‌تر از ضربان الکتریکی لمس شود"],s:["معمولاً بدون علامت","تپش یا ضعف در موارد پرتکرار"],e:["مسمومیت دیگوکسین","ایسکمی، کاردیومیوپاتی","اختلال الکترولیت، کافئین، استرس"],t:["اصلاح الکترولیت و درمان علت","بررسی دیگوکسین و بیماری ساختاری","ارزیابی تخصصی در موارد علامت‌دار یا بار بالا"],src:"اصول ECG"},
+couplet:{n:"PVC زوجی (Couplet)",g:"بطنی",hr:"متغیر",reg:0,p:1,qrs:"باریک و پهن",d:"دو PVC پشت‌سرهم بین ضربان‌های سینوسی.",a:["دو QRS پهن متوالی","بین آن‌ها ضربان طبیعی دیده می‌شود","سه PVC پشت‌سرهم می‌تواند VT غیرپایدار باشد"],s:["تپش قلب","گاهی سرگیجه"],e:["ایسکمی","کاردیومیوپاتی","اختلال الکترولیت، دارو، استرس"],t:["اصلاح الکترولیت و درمان ایسکمی","بررسی بیماری ساختاری قلب","ارزیابی تخصصی در تکرار یا علامت‌دار بودن"],src:"اصول ECG"},
+pacedV:{n:"ریتم پیس‌شدهٔ بطنی",g:"پیس‌میکر",hr:"طبق تنظیم دستگاه",reg:1,p:0,qrs:"پهن",d:"اسپایک پیس‌میکر قبل از QRS پهن دیده می‌شود.",a:["اسپایک پیس قبل از هر QRS","QRS پهن شبیه LBBB","اسپایک بدون QRS یعنی عدم کپچر"],s:["بسته به عملکرد دستگاه بدون علامت یا علامت‌دار"],e:["بلوک AV یا برادی‌کاردی علامت‌دار","بیماری گره سینوسی"],t:["بررسی کپچر و حس شدن دستگاه","اسپایک بدون QRS: عدم کپچر؛ بررسی دستگاه و پیس ترانس‌کوتانئوس موقت در صورت ناپایداری","مشاورهٔ تخصصی و بازبینی دستگاه"],src:"اصول ECG"},
+pacedD:{n:"ریتم پیس‌شدهٔ دو حفره‌ای",g:"پیس‌میکر",hr:"طبق تنظیم دستگاه",reg:1,p:1,qrs:"پهن",d:"اسپایک دهلیزی قبل از P و اسپایک بطنی قبل از QRS پهن.",a:["دو اسپایک: دهلیزی و بطنی","P کپچرشده و سپس QRS پهن","ریتم منظم با فاصلهٔ AV برنامه‌ریزی‌شده"],s:["بسته به عملکرد دستگاه معمولاً بدون علامت"],e:["بلوک AV","بیماری گره سینوسی","برادی‌کاردی علامت‌دار"],t:["بررسی کپچر و حس شدن دستگاه","در ناپایداری یا اختلال دستگاه: مشاورهٔ تخصصی و پیس موقت","درمان علل برگشت‌پذیر"],src:"اصول ECG"}
+};
+const ANIM={
+nsr:["reg",72,{P:1}],sbrady:["reg",42,{P:1}],stachy:["reg",125,{P:1}],sarr:["var",70,{P:1,v:.28}],
+spause:["pause",70,{P:1}],sss:["pause",45,{P:1,long:2.6}],pac:["pac",72,{P:1}],atach:["reg",170,{P:1,Pamp:.1}],
+aflutter:["flutter",75,{}],afib:["afib",80,{}],wAP:["var",78,{P:1,v:.12,prnd:1}],mat:["var",110,{P:1,v:.18,prnd:1}],
+junc:["reg",48,{pinv:1}],accJ:["reg",75,{pinv:1}],jTach:["reg",125,{pinv:1}],avnrt:["reg",180,{}],avrt:["reg",190,{retro:1}],
+pvc:["pvc",72,{P:1}],vtMono:["reg",170,{wide:1}],vtPoly:["vtp",190,{}],torsades:["tors",220,{}],
+vf:["vf",0,{}],aivR:["reg",70,{wide:1}],asystole:["flat",0,{}],
+av1:["reg",70,{P:1,pr:.34}],
+mob1:["seq",67,{seq:[[.9,{P:1,pr:.16}],[.9,{P:1,pr:.27}],[.9,{P:1,pr:.38}],[.9,{ponly:1}]]}],
+mob2:["seq",64,{seq:[[.85,{P:1,pr:.2}],[.85,{P:1,pr:.2}],[.85,{P:1,pr:.2}],[.85,{ponly:1}]]}],
+av21:["seq",50,{seq:[[.6,{P:1,pr:.2}],[.6,{ponly:1}]]}],
+av3:["av3",38,{}],
+escJ:["seq",55,{seq:[[.85,{P:1}],[.85,{P:1}],[1.9,{P:1}],[1.3,{pinv:1}],[1.3,{pinv:1}],[1.3,{pinv:1}]]}],
+escV:["reg",35,{wide:1}],pea:["reg",60,{P:1}],
+bigem:["seq",72,{seq:[[.45,{P:1}],[.85,{wide:1,amp:1.15}]]}],
+couplet:["seq",72,{seq:[[.85,{P:1}],[.85,{P:1}],[.45,{P:1}],[.4,{wide:1,amp:1.15}],[1.0,{wide:1,amp:1.15}]]}],
+pacedV:["reg",70,{wide:1,sign:-1,spikeV:1}],
+pacedD:["reg",70,{P:1,pr:.17,wide:1,sign:-1,spikeA:1,spikeV:1}]
+};
+
+const LV=[
+["سطح ۱ — مبانی سینوسی و ضربان زودرس",["nsr","sbrady","stachy","sarr","pac","pvc"],"تشخیص ریتم سینوسی طبیعی، تفکیک برادی و تاکی‌کاردی سینوسی و شناسایی ضربان‌های زودرس ساده."],
+["سطح ۲ — ریتم‌های دهلیزی و جانکشنال",["afib","aflutter","atach","wAP","mat","avnrt","avrt","junc","accJ","jTach"],"تفکیک تاکی‌کاردی‌های باریک منظم و نامنظم، تعیین پایداری و انتخاب درمان اولیه."],
+["سطح ۳ — هدایت AV، توقف و فرار",["av1","mob1","mob2","av21","av3","spause","sss","escJ","escV"],"تحلیل رابطهٔ P با QRS و PR، تشخیص بلوک‌های AV و ریتم‌های فرار و تصمیم دربارهٔ پیس."],
+["سطح ۴ — ریتم‌های بطنی",["vtMono","vtPoly","torsades","aivR","bigem","couplet","vf"],"شناسایی تاکی‌کاردی‌های QRS پهن و VF و انتخاب اقدام فوری بر پایهٔ نبض و پایداری."],
+["سطح ۵ — ایست قلبی و پیس‌میکر",["pea","asystole","pacedV","pacedD"],"به‌کارگیری الگوریتم ایست قلبی (قابل شوک و غیرقابل شوک) و خواندن نوار پیس‌شده."]
+];
+const LVL={};LV.forEach((l,i)=>l[1].forEach(k=>LVL[k]=i+1));
+const TRKS={brady:["sbrady","spause","sss","junc","escJ","escV","av1","mob1","mob2","av21","av3"],tachy:["stachy","atach","aflutter","afib","mat","avnrt","avrt","jTach","vtMono","vtPoly","torsades"],arrest:["vf","pea","asystole"]};
+const TRK={};Object.keys(R).forEach(k=>TRK[k]="other");Object.keys(TRKS).forEach(t=>TRKS[t].forEach(k=>TRK[k]=t));
+const TRN={all:"همه",brady:"برادی‌آریتمی",tachy:"تاکی‌آریتمی",arrest:"ایست قلبی",other:"سایر"};
+const URG={};[["nsr","sarr","pac","pvc","av1","accJ","wAP"],["sbrady","stachy","spause","sss","aflutter","afib","mat","atach","junc","jTach","avnrt","avrt","mob1","aivR","bigem","couplet","pacedV","pacedD","escJ"],["mob2","av21","av3","vtMono","vtPoly","torsades","escV"],["vf","pea","asystole"]].forEach((a,u)=>a.forEach(k=>URG[k]=u));
+const COMM=[
+["معمولاً کم‌خطر",["آموزش: کاهش کافئین، الکل و محرک‌ها؛ خواب و ورزش منظم","اگر تپش مکرر یا علامتی مثل سرگیجه همراه شد، برای ECG و ارزیابی مراجعه کنید","در جامعه: ارزیابی بدون عجله و اطمینان‌بخشی مناسب است"]],
+["نیازمند ارزیابی غیرفوری",["ECG ۱۲ لیدی، الکترولیت، تیروئید و مرور داروها را هرچه زودتر انجام دهید","ارجاع به پزشک یا متخصص قلب طبق وضعیت","علائم هشدار (سنکوپ، درد قفسه، تنگی نفس شدید، افت هوشیاری) یعنی تماس فوری با اورژانس (۱۱۵ در ایران)"]],
+["اورژانسی",["فوراً با اورژانس (۱۱۵ در ایران) تماس بگیرید","بیمار را در وضعیت راحت و دراز نگه دارید و از تحرک او جلوگیری کنید","نبض و هوشیاری را پایش کنید و برای شروع CPR یا استفاده از AED آماده باشید"]],
+["ایست قلبی",["فوراً با اورژانس (۱۱۵ در ایران) تماس بگیرید و فشردن قفسهٔ سینه (CPR) را بی‌درنگ شروع کنید","AED را در اولین فرصت روشن کنید و دستورهای آن را اجرا کنید","شوک فقط در ریتم قابل شوک مثل VF و VT بدون نبض مؤثر است؛ در آسیستول و PEA شوک اندیکاسیون ندارد و AED شوک توصیه نمی‌کند"]]
+];
+const MECH={
+nsr:"تحریک از گره سینوسی به دهلیز (موج P)، سپس گره AV و سیستم هیس-پورکنژ (QRS) می‌رسد.",
+sbrady:"خودکاری گره سینوسی کم شده است: تون واگال بالا، داروها یا بیماری گره.",
+stachy:"افزایش تون سمپاتیک یا کاهش واگال شیب فاز ۴ را در گره سینوسی تندتر می‌کند؛ پاسخ فیزیولوژیک به تب، درد، هیپوولمی و غیره.",
+sarr:"تغییر تنفسی تون واگال: دم ضربان را تند و بازدم آن را کند می‌کند.",
+spause:"گره سینوسی لحظه‌ای تحریک تولید نمی‌کند (توقف) یا تحریک پیش از خروج از گره مسدود می‌شود (SA block).",
+sss:"اختلال عملکرد گره سینوسی (مثلاً فیبروز) با برادی‌کاردی و گاهی تاکی‌آریتمی دهلیزی همراه است.",
+pac:"کانون خارج‌رحمی دهلیزی زودتر از گره سینوسی شلیک می‌کند و گره سینوسی را بازتنظیم (reset) می‌کند.",
+atach:"کانون خودکار یا مدار برگشتی دهلیزی ضربان سریع با P غیرسینوسی می‌سازد.",
+aflutter:"مدار ماکرو-ریانتری دهلیزی (اغلب دور دریچهٔ سه‌لتی) حدود ۳۰۰ بار در دقیقه؛ گره AV بخشی از ضربان‌ها را مهار می‌کند.",
+afib:"فعالیت دهلیزی آشفته (اغلب با کانون‌های ورید ریوی)؛ گره AV به‌صورت نامنظم تحریک‌ها را به بطن می‌رساند.",
+wAP:"ضربان‌ساز بین گره سینوسی، دهلیز و گره AV جابه‌جا می‌شود و شکل P عوض می‌شود.",
+mat:"حداقل سه کانون خودکار دهلیزی، معمولاً با هیپوکسی یا تحریک آدرنرژیک.",
+junc:"گره AV یا بافت مجاور ضربان‌ساز می‌شود؛ خودکاری ذاتی حدود ۴۰–۶۰.",
+accJ:"خودکاری کانون جانکشنال افزایش یافته و از ۶۰ بیشتر شده است (دیگوکسین، ایسکمی).",
+jTach:"کانون جانکشنال با خودکاری بالا بیش از ۱۰۰ بار در دقیقه شلیک می‌کند.",
+avnrt:"ریانتری داخل گره AV بین مسیر کند و سریع؛ دهلیز و بطن تقریباً هم‌زمان فعال می‌شوند.",
+avrt:"مدار برگشتی با مسیر جانبی بین دهلیز و بطن؛ در WPW پیش‌تحریکی (موج دلتا) در ریتم سینوسی دیده می‌شود.",
+pvc:"کانون بطنی خارج‌رحمی زودتر دپولاریزه می‌شود و تحریک از مسیر غیراختصاصی می‌رود، پس QRS پهن است.",
+vtMono:"مدار ریانتری اطراف اسکار یا کانون بطنی ثابت؛ QRS پهن و یکشکل.",
+vtPoly:"فعالیت بطنی با مسیرهای متغیر، اغلب با ایسکمی حاد یا QT طولانی.",
+torsades:"پس‌دپولاریزاسیون زودرس (EAD) در QT طولانی، ریانت پلی‌مورفیک با پیچش دامنه می‌سازد.",
+vf:"فعالیت الکتریکی آشفتهٔ بطن؛ انقباض مؤثر و برون‌ده قلبی تقریباً صفر است.",
+aivR:"کانون بطنی با خودکاری افزایش‌یافته کمی از ضربان‌ساز سینوسی جلو می‌افتد (مثلاً پس از رپرفیوژن).",
+asystole:"نبود فعالیت الکتریکی قابل تشخیص؛ باید در بیش از یک لید تأیید شود.",
+av1:"تأخیر هدایت در گره AV؛ همهٔ تحریک‌ها به بطن می‌رسند ولی PR طولانی است.",
+mob1:"خستگی تدریجی گره AV: هر ضربان با تأخیر بیشتر هدایت می‌شود تا یک ضربان کاملاً مسدود شود.",
+mob2:"بلوک زیر گره AV (هیس-پورکنژ) به‌صورت همه‌یا‌هیچ؛ PR ثابت و ناگهان یک ضربان مسدود می‌شود.",
+av21:"هدایت یک‌درمیان؛ پهنای QRS و پاسخ به آتروپین/ورزش به تعیین سطح بلوک کمک می‌کند.",
+av3:"هیچ تحریکی از دهلیز به بطن نمی‌رسد؛ ضربان‌ساز فرار کندتر بطن را می‌راند.",
+escJ:"وقتی گره سینوسی ناکام می‌ماند، گره AV نقش ضربان‌ساز پشتیبان را می‌گیرد.",
+escV:"ضربان‌ساز پشتیبان بطنی با ضربان بسیار کند (۲۰–۴۰) وقتی مراکز بالاتر ناکام‌اند.",
+pea:"فعالیت الکتریکی سازمان‌یافته بدون انقباض مکانیکی مؤثر؛ علل برگشت‌پذیر (Hs و Ts) باید جست‌وجو شوند.",
+bigem:"هر ضربان طبیعی با یک PVC همراه می‌شود؛ مکانیسم ریانتری یا تحریک‌پذیری بالا.",
+couplet:"دو PVC متوالی نشانهٔ تحریک‌پذیری بطنی بیشتر است؛ سه تا پشت‌سرهم VT غیرپایدار است.",
+pacedV:"ضربان‌ساز مصنوعی بطن را تحریک می‌کند: اسپایک و سپس QRS پهن.",
+pacedD:"پیس متوالی دهلیز و بطن با تأخیر AV برنامه‌ریزی‌شده."
+};
+const CASES=[
+{k:"av3",t:"سنکوپ پس از انفارکتوس تحتانی",v:"مرد ۶۸ ساله، ۲ ساعت پس از شروع درد قفسه با سرگیجه شدید. نبض ۳۸ و فشار ۸۲/۵۰. ECG: انفارکتوس تحتانی. نوار را ببینید.",ok:"آماده‌سازی پیس ترانس‌کوتانئوس؛ آتروپین ۱ mg ممکن است امتحان شود و دوپامین یا اپی‌نفرین به‌عنوان پل",bad:["آدنوزین ۶ mg وریدی سریع","کاردیوورژن هم‌زمان با ۲۰۰ ژول","بتابلاکر وریدی"],why:"بلوک کامل علامت‌دار و ناپایدار: پیس ترانس‌کوتانئوس درمان انتخابی است؛ آتروپین در بلوک زیر گره AV کم‌اثر است."},
+{k:"avnrt",t:"تپش ناگهانی",v:"زن ۵۵ ساله، تپش ناگهانی ۲۰ دقیقه‌ای. نبض ۱۸۰ منظم، فشار ۱۲۰/۷۸، بدون درد قفسه یا تغییر هوشیاری.",ok:"مانور واگال و در صورت عدم پاسخ آدنوزین ۶ mg سریع وریدی (سپس ۱۲ mg در صورت نیاز)",bad:["کاردیوورژن هم‌زمان فوری","آمیودارون ۳۰۰ mg بولوس","آتروپین ۱ mg"],why:"تاکی‌کاردی منظم باریک پایدار: مانور واگال و سپس آدنوزین."},
+{k:"afib",t:"AF ناپایدار",v:"مرد ۷۲ ساله، تنگی نفس و درد قفسه. نبض ۱۵۰ کاملاً نامنظم، فشار ۷۸/۴۰ و گیجی.",ok:"کاردیوورژن الکتریکی هم‌زمان فوری (ترجیحاً با انرژی ۲۰۰ ژول یا بیشتر)",bad:["دیلتیازم وریدی و مشاهده","دیگوکسین خوراکی","آدنوزین ۶ mg"],why:"ناپایداری ناشی از AF با ضربان سریع: کاردیوورژن الکتریکی فوری."},
+{k:"vf",t:"فروافتادن هنگام ورزش",v:"مرد ۶۰ ساله هنگام ورزش ناگهان فرو می‌افتد؛ بی‌پاسخ، بدون تنفس طبیعی و نبض لمس نمی‌شود.",ok:"CPR باکیفیت و دفیبریلاسیون هرچه سریع‌تر",bad:["اپی‌نفرین و آتروپین بدون شوک","کاردیوورژن هم‌زمان","انتظار برای ECG ۱۲ لیدی"],why:"VF ریتم قابل شوک است؛ CPR و دفیبریلاسیون زودهنگام حیاتی است."},
+{k:"torsades",t:"QT طولانی و سنکوپ",v:"زن ۴۰ ساله با QTc حدود ۵۸۰ ms پس از شروع دارویی طولانی‌کنندهٔ QT؛ پتاسیم ۲٫۹. سنکوپ‌های مکرر و تاکی‌کاردی پهن با پیچش دامنه.",ok:"منیزیم سولفات وریدی، اصلاح پتاسیم و قطع داروی مسبب",bad:["آمیودارون ۱۵۰ mg","وراپامیل وریدی","آدنوزین ۱۲ mg"],why:"Torsades: منیزیم درمان اول است و داروهای طولانی‌کنندهٔ QT (مثل آمیودارون) بدتر می‌کنند."},
+{k:"sbrady",t:"دوندهٔ بی‌علامت",v:"مرد ۲۵ ساله دونده، کاملاً بی‌علامت؛ نبض ۴۸ در معاینهٔ روتین.",ok:"درمان لازم نیست؛ مشاهده و ارزیابی در صورت ظهور علامت",bad:["آتروپین ۱ mg","پیس ترانس‌کوتانئوس","انفوزیون دوپامین"],why:"برادی‌کاردی بی‌علامت در ورزشکار فیزیولوژیک است."},
+{k:"pea",t:"فروپاشی پس از جراحی",v:"زن ۸۰ ساله ۳ روز پس از جراحی لگن ناگهان بی‌پاسخ می‌شود. مانیتور ریتم باریک حدود ۶۰ را نشان می‌دهد اما نبض نیست.",ok:"CPR باکیفیت، اپی‌نفرین ۱ mg هر ۳–۵ دقیقه و جست‌وجوی علل برگشت‌پذیر (مثل آمبولی ریه)",bad:["دفیبریلاسیون فوری","آتروپین ۱ mg","انتظار برای بازگشت خودبه‌خودی نبض"],why:"PEA: ریتم غیرقابل شوک؛ CPR، اپی‌نفرین و Hs و Ts."},
+{k:"mob1",t:"انفارکتوس تحتانی و ونکباخ",v:"مرد ۷۰ ساله با انفارکتوس تحتانی، بی‌علامت. PR به‌تدریج بلندتر می‌شود تا یک QRS می‌افتد.",ok:"پایش و مشاهده؛ بدون اندیکاسیون فوری برای آتروپین یا پیس",bad:["پیس ترانس‌کوتانئوس فوری","آمیودارون وریدی","کاردیوورژن"],why:"Mobitz I بی‌علامت معمولاً درمان نمی‌خواهد."},
+{k:"pac",t:"ضربان جاافتاده پس از قهوه",v:"زن ۳۰ ساله پس از چند فنجان قهوه احساس ضربان جاافتاده دارد؛ پایدار. ضربان‌های زودرس باریک با P متفاوت.",ok:"آرام‌سازی، کاهش کافئین و بررسی الکترولیت در صورت تداوم",bad:["آدنوزین وریدی","کاردیوورژن هم‌زمان","آمیودارون وریدی"],why:"PAC بی‌خطر؛ حذف محرک‌ها کافی است."},
+{k:"mob2",t:"سنکوپ با QRS پهن",v:"مرد ۶۵ ساله با سنکوپ. ECG: PR ثابت و سپس ناگهان یک P بدون QRS؛ QRS پهن.",ok:"پدهای پیس ترانس‌کوتانئوس آماده شود و ارزیابی فوری برای پیس‌میکر؛ آتروپین ممکن است کمک نکند",bad:["فقط مشاهدهٔ سرپایی","دیگوکسین وریدی","آدنوزین ۶ mg"],why:"Mobitz II خطر پیشرفت به بلوک کامل دارد و معمولاً پیس‌میکر لازم می‌شود."},
+{k:"vtMono",t:"تاکی‌کاردی پهن پایدار",v:"مرد ۵۸ ساله با سابقهٔ انفارکتوس و تپش؛ نبض ۱۷۰ منظم، فشار ۱۱۰/۷۰، هوشیار. QRS پهن و یکشکل.",ok:"ECG ۱۲ لیدی و مشاورهٔ تخصصی؛ آمیودارون ۱۵۰ mg طی ۱۰ دقیقه یا پروکائین‌آمید طبق شرایط",bad:["وراپامیل وریدی","آتروپین ۱ mg","دیگوکسین وریدی"],why:"VT مونومورفیک پایدار با اسکار: داروی ضدآریتمی و مشاوره؛ وراپامیل ممنوع است."},
+{k:"asystole",t:"خط صاف",v:"مرد ۷۸ ساله بی‌پاسخ و بدون نفس. خط صاف در دو لید تأیید شد.",ok:"CPR باکیفیت و اپی‌نفرین ۱ mg؛ دفیبریلاسیون اندیکاسیون ندارد",bad:["دفیبریلاسیون ۲۰۰ ژول","کاردیوورژن هم‌زمان","آتروپین ۳ mg"],why:"آسیستول غیرقابل شوک است: CPR، اپی‌نفرین و جست‌وجوی علل."}
+];
+
+const IMG="data:image/jpeg;base64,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";
+const $=i=>document.getElementById(i);
+const ul=a=>"<ul>"+a.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const keys=Object.keys(R);
+const LVC=["#22c55e","#06b6d4","#8b5cf6","#f43f5e","#f59e0b"];
+const SK="arrSimV3";let P=null;
+try{P=JSON.parse(localStorage.getItem(SK)||"null")}catch(e){}
+if(!P||!P.st)P={st:{},a:0,c:0};
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(P))}catch(e){}};
+const S=k=>P.st[k]||(P.st[k]={b:1,s:0,c:0,l:0,star:0,conf:0});
+const INT=[0,0,1,3,7,14];
+const isDue=k=>{const s=P.st[k];return !!s&&s.s>0&&(Date.now()-s.l)/864e5>=INT[s.b]};
+const isWeak=k=>{const s=P.st[k];return !!s&&s.s>0&&s.b<=2};
+const isMast=k=>{const s=P.st[k];return !!s&&s.b>=4};
+function record(k,ok){const s=S(k);s.s++;if(ok){s.c++;s.b=Math.min(5,s.b+1)}else s.b=1;s.l=Date.now();P.a++;if(ok)P.c++;save()}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function wsample(pool,n){const res=[];pool=pool.slice();while(res.length<n&&pool.length){const w=pool.map(k=>{const s=P.st[k];return s&&s.s?Math.max(1,6-s.b)+(isDue(k)?2:0)+(s.star?2:0):4});let r=Math.random()*w.reduce((x,y)=>x+y,0),i=0;for(;i<pool.length-1;i++){r-=w[i];if(r<=0)break}res.push(pool.splice(i,1)[0])}return res}
+function distract(k,n){const sc=x=>(LVL[x]===LVL[k]?2:0)+(R[x].g===R[k].g?2:0)+(TRK[x]===TRK[k]?1:0)+Math.random()*1.5;return keys.filter(x=>x!==k).sort((a,b)=>sc(b)-sc(a)).slice(0,n)}
+const C={ecg:"#34f5c5",grid:"rgba(90,140,210,.15)"};
+const cv=$("c"),cx=cv.getContext("2d"),W=720,STEP=1/140,GAP=20;
+let cfg=ANIM.nsr,hide=false,vt=0,acc=0,col=0,ev=[],nextT=0,nextP=0,nextV=0,idx=0,run=true,snd=true,last=null;
+const ys=new Float32Array(W).fill(NaN);
+let actx=null,tone=null,alarmTimer=null,silentEl=null;
+const SILENT="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==";
+function audio(){
+ try{
+  if(!actx){const A=window.AudioContext||window.webkitAudioContext;if(A)actx=new A()}
+  if(actx&&actx.state!=="running"&&actx.resume)actx.resume();
+  if(navigator.audioSession){try{navigator.audioSession.type="playback"}catch(e){}}
+  if(!silentEl&&typeof Audio!=="undefined"){silentEl=new Audio(SILENT);silentEl.loop=true;silentEl.setAttribute("playsinline","");silentEl.volume=0.01;const pr=silentEl.play();if(pr&&pr.catch)pr.catch(()=>{})}
+ }catch(e){}
+ return actx;
+}
+function beep(f){
+ if(!snd||!actx)return;f=f||1000;
+ const t=actx.currentTime,g=actx.createGain();
+ g.connect(actx.destination);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.28,t+.004);g.gain.setValueAtTime(.28,t+.07);g.gain.linearRampToValueAtTime(0,t+.085);
+ [1,2,3].forEach((m,i)=>{const o=actx.createOscillator(),h=actx.createGain();o.type="sine";o.frequency.value=f*m;h.gain.value=[1,.25,.1][i];o.connect(h);h.connect(g);o.start(t);o.stop(t+.09)});
+}
+function stopTone(){if(tone){try{tone.stop()}catch(e){}tone=null}clearInterval(alarmTimer);alarmTimer=null}
+function startTone(){
+ stopTone();if(!snd||!actx)return;
+ if(cfg[0]==="flat"){const o=actx.createOscillator(),g=actx.createGain();o.type="square";o.frequency.value=1000;g.gain.value=.03;o.connect(g);g.connect(actx.destination);o.start();tone=o}
+ else if(cfg[0]==="vf"){const p=()=>[0,.18,.36].forEach(d=>setTimeout(()=>beep(1250),d*1000));p();alarmTimer=setInterval(p,2000)}
+}
+const needTone=()=>cfg[0]==="flat"||cfg[0]==="vf";
+const gs=(a,c,w,d)=>a*Math.exp(-Math.pow((d-c)/w,2));
+function beat(t,o){
+ if(o.ponly){ev.push({t0:t,cm:[[.16,0,.032]],done:false,beep:false});return}
+ const rr=60/(cfg[1]||60),cm=[],a=o.amp||1,s=o.sign||1,pr=o.pr||.16;
+ if(o.P)cm.push(o.pac?[-.1,-.12,.03]:[(o.Pamp||.16)*(o.prnd?(.4+Math.random()*1.2):1),-pr,.032]);
+ if(o.wide){cm.push([1.1*a*s,0,.035],[-.45*a*s,.075,.04]);if(rr>.6)cm.push([-.3*s,.30,.08])}
+ else{cm.push([-.12*a,-.022,.010],[a,0,.011],[-.22*a,.024,.011]);if(rr>.45)cm.push([.3,.24,.065])}
+ if(o.retro)cm.push([-.14,.12,.03]);if(o.pinv)cm.push([-.12,.1,.03]);
+ if(o.spikeA)cm.push([.5,-pr-.04,.006]);if(o.spikeV)cm.push([.6,-.04,.006]);
+ ev.push({t0:t,cm,done:false,beep:true});
+}
+function gen(){
+ const type=cfg[0],o=cfg[2]||{},rr=60/(cfg[1]||60);
+ if(type==="av3"){if(nextP<=nextV){beat(nextP,{ponly:1});nextP+=.75}else{beat(nextV,{wide:1});nextV+=1.6}nextT=Math.min(nextP,nextV);return}
+ if(type==="reg"){beat(nextT+(o.pr||0),o);nextT+=rr}
+ else if(type==="seq"){const it=o.seq[idx%o.seq.length],oo=it[1];beat(nextT+(oo.pr||0),oo);nextT+=it[0]}
+ else if(type==="var"){beat(nextT,o);nextT+=rr*(1+(o.v||.2)*Math.sin(idx*.8)+(o.prnd?(Math.random()-.5)*.2:0))}
+ else if(type==="pause"){beat(nextT,o);nextT+=(idx%6===5)?(o.long||2):rr}
+ else if(type==="pac"){if(idx%5===3){const te=nextT-.3*rr;beat(te,{P:1,pac:1});nextT=te+rr*1.02}else{beat(nextT,o);nextT+=rr}}
+ else if(type==="pvc"){if(idx%5===3){beat(nextT-.3*rr,{wide:1,amp:1.15})}else beat(nextT,o);nextT+=rr}
+ else if(type==="flutter"){beat(nextT,{});nextT+=.8}
+ else if(type==="afib"){beat(nextT,{amp:.9});nextT+=.35+Math.random()*.7}
+ else if(type==="vtp"){beat(nextT,{wide:1,amp:.6+Math.random()*.7,sign:Math.random()<.3?-1:1});nextT+=.28+Math.random()*.12}
+ else if(type==="tors"){const e=Math.sin(nextT*1.3);beat(nextT,{wide:1,amp:Math.abs(e)*1.1+.25,sign:e>=0?1:-1});nextT+=.24}
+ else nextT+=10;
+ idx++;
+}
+function value(T){
+ const type=cfg[0];let y=0;
+ if(type==="flutter"){const s=(T*5)%1;y+=.16*(1-2*s)}
+ if(type==="afib"){y+=.05*(Math.sin(T*37)+Math.sin(T*53+1)+Math.sin(T*71+2))/1.7}
+ if(type==="vf"){return .55*Math.sin(T*(13+3*Math.sin(T*1.3)))*(.6+.4*Math.sin(T*2.1))+.25*Math.sin(T*23+1)+.12*Math.sin(T*41)}
+ for(const e of ev){const d=T-e.t0;if(d<-.4||d>.6)continue;for(const c of e.cm)y+=gs(c[0],c[1],c[2],d)}
+ return y;
+}
+function resetSim(k){cfg=ANIM[k];vt=0;acc=0;col=0;ev=[];idx=0;nextT=.5;nextP=.4;nextV=.9;ys.fill(NaN);stopTone();
+ $("mhr").textContent=hide?"؟":(cfg[1]?String(cfg[1]):"--");
+ $("mon").className="monitor card u"+(hide?"x":URG[k]);
+ if(needTone()&&snd)startTone()}
+function stepCols(n){
+ for(let i=0;i<n;i++){
+  while(nextT<vt+1.2&&cfg[0]!=="flat"&&cfg[0]!=="vf")gen();
+  for(const e of ev){if(!e.done&&e.t0<=vt){e.done=true;if(e.beep)beep()}}
+  ys[col]=value(vt);ys[(col+GAP)%W]=NaN;
+  col=(col+1)%W;vt+=STEP;
+ }
+ ev=ev.filter(e=>e.t0>vt-1);
+}
+function paint(){
+ cx.clearRect(0,0,W,180);cx.lineWidth=1;cx.strokeStyle=C.grid;
+ for(let x=0;x<W;x+=24){cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,180);cx.stroke()}
+ for(let y=6;y<180;y+=24){cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke()}
+ cx.lineWidth=2.2;cx.strokeStyle=C.ecg;cx.shadowColor=C.ecg;cx.shadowBlur=8;cx.lineJoin="round";cx.beginPath();let pen=false;
+ for(let i=0;i<W;i++){const v=ys[i];if(isNaN(v)){pen=false;continue}const y=92-v*55;if(!pen){cx.moveTo(i,y);pen=true}else cx.lineTo(i,y)}
+ cx.stroke();cx.shadowBlur=0;
+}
+function frame(ts){
+ if(last===null)last=ts;let dt=Math.min((ts-last)/1000,.1);last=ts;
+ if(run){acc+=dt;const n=Math.floor(acc/STEP);if(n>0){acc-=n*STEP;stepCols(n)}}
+ paint();requestAnimationFrame(frame);
+}
+$("pp").onclick=()=>{run=!run;$("pp").textContent=run?"⏸ توقف":"▶ ادامه"};
+$("sd").onclick=()=>{audio();snd=!snd;$("sd").textContent=snd?"🔊 صدا روشن":"🔇 صدا خاموش";if(!snd)stopTone();else if(needTone())startTone()};
+const unlock=()=>{audio();if(snd&&needTone()&&!tone&&!alarmTimer)startTone()};
+["pointerdown","touchend","click","keydown"].forEach(n=>document.addEventListener(n,unlock,{passive:true}));
+document.addEventListener("visibilitychange",()=>{if(document.hidden){run=false;stopTone()}else{run=true;$("pp").textContent="⏸ توقف";if(snd&&needTone())startTone()}});
+const SECS=[["learn","یادگیری","📚"],["path","مسیر","🧭"],["cases","کیس","🩺"],["quiz","آزمون","🎯"],["ai","هوش","🤖"],["prog","پیشرفت","📈"],["about","معرفی","👤"]];
+const nav=$("nav");
+SECS.forEach(([id,l,ic],i)=>{const b=document.createElement("button");b.className="nv"+(i?"":" active");b.innerHTML='<span class="ic">'+ic+'</span><span class="lb">'+l+'</span>';b.dataset.s=id;nav.appendChild(b)});
+function showSec(id){document.querySelectorAll(".nv").forEach(x=>x.classList.toggle("active",x.dataset.s===id));document.querySelectorAll(".sec").forEach(x=>x.classList.toggle("active",x.id==="s-"+id));
+ if(id==="learn")showLearn(lk);if(id==="path")renderPath();if(id==="prog")renderProg();if(id==="quiz")renderQuizHome();if(id==="cases")renderCases();if(id==="ai")renderAI();try{window.scrollTo(0,0)}catch(e){}}
+nav.onclick=e=>{const b=e.target.closest?e.target.closest(".nv"):e.target;if(b&&b.dataset&&b.dataset.s){audio();showSec(b.dataset.s)}};
+let trk="all",lk="nsr";
+const chips=$("chips");
+Object.keys(TRN).forEach(t=>{const b=document.createElement("button");b.className="chip"+(t==="all"?" active":"");b.textContent=TRN[t];b.dataset.t=t;chips.appendChild(b)});
+chips.onclick=e=>{if(!e.target.dataset.t)return;trk=e.target.dataset.t;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x.dataset.t===trk));buildSel();showLearn(lk)};
+const sel=$("r");
+function buildSel(){sel.innerHTML="";LV.forEach(l=>{const og=document.createElement("optgroup");og.label=l[0];l[1].filter(k=>trk==="all"||TRK[k]===trk).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=(S(k).star?"★ ":"")+R[k].n;og.appendChild(o)});if(og.children.length)sel.appendChild(og)});
+ const ok=[...sel.options].some(o=>o.value===lk);if(!ok&&sel.options.length)lk=sel.options[0].value;sel.value=lk}
+const ltabs=[["strip","نوار"],["analysis","تحلیل"],["mech","مکانیسم"],["signs","علائم"],["etiology","اتیولوژی"],["treatment","درمان"],["comm","جامعه‌نگر"],["source","منبع"]];
+const tabsEl=$("t"),panelsEl=$("p");
+ltabs.forEach(([id,l],i)=>{const b=document.createElement("button");b.className="tab"+(i?"":" active");b.textContent=l;b.dataset.t=id;tabsEl.appendChild(b);const d=document.createElement("div");d.className="panel"+(i?"":" active");d.id="p-"+id;panelsEl.appendChild(d)});
+tabsEl.onclick=e=>{if(!e.target.dataset.t)return;document.querySelectorAll(".tab,.panel").forEach(x=>x.classList.remove("active"));e.target.classList.add("active");$("p-"+e.target.dataset.t).classList.add("active")};
+function info(k){const r=R[k];$("v").textContent="ضربان: "+r.hr+" | ریتم: "+(r.reg?"منظم":"نامنظم")+" | P: "+(r.p?"موجود":"مشخص نیست")+" | QRS: "+r.qrs+(r.np?" | نبض: ندارد":"")}
+function monHead(name,u){$("mname").textContent=name;const p=$("upill");if(u===undefined){p.textContent="";p.className="pill"}else{p.textContent=COMM[u][0];p.className="pill u"+u}}
+function showLearn(k){
+ if(!R[k])k="nsr";lk=k;hide=false;if(![...sel.options].some(o=>o.value===k))buildSel();sel.value=k;const r=R[k];
+ info(k);resetSim(k);monHead(r.n,URG[k]);
+ $("p-strip").innerHTML="<h2>ویژگی نوار</h2><p>"+r.d+"</p>";
+ $("p-analysis").innerHTML="<h2>تحلیل نوار</h2>"+ul(r.a);
+ $("p-mech").innerHTML="<h2>مکانیسم فیزیولوژیک</h2><p>"+MECH[k]+"</p>";
+ $("p-signs").innerHTML="<h2>علائم بالینی</h2>"+ul(r.s);
+ $("p-etiology").innerHTML="<h2>اتیولوژی</h2>"+ul(r.e);
+ $("p-treatment").innerHTML="<h2>درمان</h2>"+ul(r.t)+'<div class="src">منبع: '+r.src+"</div>";
+ const c=COMM[URG[k]];$("p-comm").innerHTML="<h2>آموزش و اقدام در جامعه</h2><p><b>سطح فوریت: "+c[0]+"</b></p>"+ul(c[1]);
+ $("p-source").innerHTML="<h2>منابع</h2><p>"+r.src+"</p>";
+ $("lvl").innerHTML='<i class="dot" style="background:'+LVC[LVL[k]-1]+'"></i>سطح '+LVL[k]+" • "+TRN[TRK[k]];
+ const s=S(k);$("star").textContent=s.star?"★ نشان‌شده":"☆ نشانه‌گذاری";$("conf").value=String(s.conf);
+}
+sel.onchange=()=>{audio();showLearn(sel.value)};
+$("star").onclick=()=>{const s=S(lk);s.star=s.star?0:1;save();buildSel();showLearn(lk)};
+$("conf").onchange=()=>{const s=S(lk),v=+$("conf").value;s.conf=v;if(s.s===0&&v>0)s.b=v;save()};
+$("rnd").onclick=()=>{audio();const o=[...sel.options].map(x=>x.value);showLearn(o[Math.floor(Math.random()*o.length)])};
+function renderPath(){
+ let h='<p class="note">مسیر پیشنهادی است، نه اجباری: هر سطح را به ترتیب دلخواه بخوانید و با آزمون یا کیس بسنجید.</p>';
+ LV.forEach((l,i)=>{const m=l[1].filter(isMast).length,t=l[1].length,c=LVC[i];
+  h+='<div class="lv" style="border-right:4px solid '+c+'"><div class="lvh"><b>'+l[0]+'</b><span>'+m+'/'+t+' تسلط</span></div><div class="bar"><i style="width:'+Math.round(m/t*100)+'%;background:'+c+'"></i></div><p class="obj">هدف یادگیری: '+l[2]+'</p><div class="rl">'+l[1].map(k=>'<button class="rb u'+URG[k]+'" data-k="'+k+'">'+(isMast(k)?"✓ ":"")+R[k].n+'</button>').join("")+'</div><button class="mini" data-q="L'+(i+1)+'">آزمون این سطح</button></div>'});
+ $("s-path").innerHTML=h}
+$("s-path").onclick=e=>{const k=e.target.dataset.k,q=e.target.dataset.q;if(k){showSec("learn");showLearn(k)}else if(q){showSec("quiz");startQuiz(q)}};
+let cs=null;
+function renderCases(){
+ let h='<p class="note">برای هر کیس ابتدا ریتم و سپس اقدام مناسب را انتخاب کنید.</p><div class="rl">';
+ CASES.forEach((c,i)=>{h+='<button class="rb" data-i="'+i+'">'+(i+1)+". "+c.t+'</button>'});
+ h+='</div><div id="casebox"></div>';$("s-cases").innerHTML=h;cs=null}
+function openCase(i){cs=i;const c=CASES[i];hide=true;resetSim(c.k);monHead("کیس بالینی");$("v").textContent="نوار را تحلیل کنید";
+ const opts=shuffle([c.k].concat(distract(c.k,3)));
+ $("casebox").innerHTML='<div class="qcard"><h2>'+c.t+'</h2><p>'+c.v+'</p><h3>۱) ریتم نوار کدام است؟</h3><div id="o1">'+opts.map(k=>'<button class="opt" data-k="'+k+'">'+R[k].n+'</button>').join("")+'</div><div id="o2"></div><div id="fb"></div></div>'}
+$("s-cases").onclick=e=>{const d=e.target.dataset;audio();
+ if(d.i!==undefined){openCase(+d.i);return}
+ const t=e.target;
+ if(t.classList.contains("opt")&&t.parentNode.id==="o1"&&!t.parentNode.dataset.done){const c=CASES[cs],ok=d.k===c.k;t.parentNode.dataset.done="1";record(c.k,ok);
+  [...t.parentNode.children].forEach(b=>{if(b.dataset.k===c.k)b.classList.add("good");else if(b===t)b.classList.add("bad")});
+  hide=false;$("mhr").textContent=cfg[1]?String(cfg[1]):"--";monHead(R[c.k].n,URG[c.k]);
+  $("o2").innerHTML='<h3>۲) اقدام مناسب کدام است؟</h3>'+shuffle([c.ok].concat(c.bad)).map(a=>'<button class="opt" data-a="'+(a===c.ok?1:0)+'">'+a+'</button>').join("");
+  $("fb").innerHTML=ok?'<p class="okt">ریتم درست است: '+R[c.k].n+'</p>':'<p class="badt">ریتم درست: '+R[c.k].n+'</p>';return}
+ if(t.classList.contains("opt")&&t.parentNode.id==="o2"&&!t.parentNode.dataset.done){t.parentNode.dataset.done="1";const c=CASES[cs];
+  [...t.parentNode.children].forEach(b=>{if(b.dataset.a==="1")b.classList.add("good");else if(b===t)b.classList.add("bad")});
+  $("fb").innerHTML+='<p class="'+(d.a==="1"?"okt":"badt")+'">'+(d.a==="1"?"انتخاب درست":"انتخاب نادرست")+'</p><p>'+c.why+'</p><p class="note">ریتم: '+R[c.k].d+'</p>'+(cs<CASES.length-1?'<button class="mini" data-i="'+(cs+1)+'">کیس بعدی</button>':'')}};
+let Q=null;
+function poolOf(kind){if(kind==="all")return keys;if(/^L\d$/.test(kind))return keys.filter(k=>LVL[k]===+kind[1]);if(kind==="weak")return keys.filter(isWeak);if(kind==="due")return keys.filter(isDue);if(kind==="star")return keys.filter(k=>P.st[k]&&P.st[k].star);if(kind==="trk")return keys.filter(k=>trk==="all"||TRK[k]===trk);return keys}
+function renderQuizHome(){
+ const kinds=[["all","همهٔ ریتم‌ها"],["L1","سطح ۱"],["L2","سطح ۲"],["L3","سطح ۳"],["L4","سطح ۴"],["L5","سطح ۵"],["weak","نقاط ضعف من"],["due","مرور موعددار"],["star","نشان‌شده‌ها"],["trk","مسیر انتخابی ("+TRN[trk]+")"]];
+ $("s-quiz").innerHTML='<p class="note">آزمون ۱۰ سؤالی؛ ریتم‌هایی که ضعیف‌ترند یا موعد مرورشان رسیده بیشتر می‌آیند.</p><div class="rl">'+kinds.map(([k,l])=>'<button class="rb" data-q="'+k+'">'+l+' <small>('+poolOf(k).length+')</small></button>').join("")+'</div><div id="qbox"></div>'}
+function startQuiz(kind){if(!$("qbox"))renderQuizHome();const pool=poolOf(kind);
+ if(!pool.length){$("qbox").innerHTML='<p class="note">در این دسته هنوز ریتمی نیست.</p>';return}
+ Q={list:wsample(pool,Math.min(10,pool.length)),i:0,ok:0,kind:kind,done:0};nextQ()}
+function nextQ(){
+ if(Q.i>=Q.list.length){const w=Q.list.filter(isWeak);$("qbox").innerHTML='<div class="qcard"><h2>پایان آزمون</h2><p>نتیجه: '+Q.ok+' از '+Q.list.length+'</p>'+(w.length?'<p>برای مرور: '+w.map(k=>R[k].n).join("، ")+'</p>':'<p>عالی بود.</p>')+'<button class="mini" data-q="'+Q.kind+'">دوباره</button></div>';showLearn(lk);return}
+ const k=Q.list[Q.i];hide=true;resetSim(k);monHead("آزمون ("+(Q.i+1)+"/"+Q.list.length+")");$("v").textContent="ریتم را تشخیص دهید";
+ const opts=shuffle([k].concat(distract(k,3)));
+ $("qbox").innerHTML='<div class="qcard"><h3>این نوار چه ریتمی است؟</h3><div id="qo">'+opts.map(x=>'<button class="opt" data-k="'+x+'">'+R[x].n+'</button>').join("")+'</div><button class="mini" id="hint">راهنمایی</button><div id="qf"></div></div>'}
+$("s-quiz").onclick=e=>{const d=e.target.dataset;audio();
+ if(d.q){startQuiz(d.q);return}
+ if(e.target.id==="hint"&&Q){const r=R[Q.list[Q.i]];$("qf").innerHTML='<p class="note">ضربان: '+r.hr+" | "+(r.reg?"منظم":"نامنظم")+" | P: "+(r.p?"موجود":"مشخص نیست")+" | QRS: "+r.qrs+"</p>";return}
+ if(e.target.classList.contains("opt")&&Q&&!Q.done){Q.done=1;const k=Q.list[Q.i],ok=d.k===k;record(k,ok);if(ok)Q.ok++;
+  [...$("qo").children].forEach(b=>{if(b.dataset.k===k)b.classList.add("good");else if(b===e.target)b.classList.add("bad")});
+  hide=false;$("mhr").textContent=cfg[1]?String(cfg[1]):"--";monHead(R[k].n,URG[k]);
+  const r=R[k];$("qf").innerHTML='<p class="'+(ok?"okt":"badt")+'">'+(ok?"درست":"نادرست — پاسخ: "+r.n)+'</p><p>'+r.d+'</p>'+ul(r.a)+'<p class="note">اقدام: '+r.t[0]+'</p><button class="mini" id="nx">بعدی</button>';return}
+ if(e.target.id==="nx"){Q.i++;Q.done=0;nextQ()}};
+/* ===== AI (بدون پیش‌فرض؛ هر سرویس سازگار با OpenAI) ===== */
+const AK="arrAiCfg";
+let AC={url:"",model:"",key:""};
+try{const s=JSON.parse(localStorage.getItem(AK)||"{}");if(s&&typeof s==="object"){AC.url=s.url||"";AC.model=s.model||"";AC.key=s.key||"";
+ if(AC.url==="https://api.openai.com/v1/chat/completions"&&AC.model==="gpt-4o-mini"&&!AC.key){AC={url:"",model:"",key:""};localStorage.setItem(AK,JSON.stringify(AC))}}}catch(e){}
+let chat=[],busy=false,connSt=null;
+const PRESETS=[["OpenAI","https://api.openai.com/v1/chat/completions"],["OpenRouter","https://openrouter.ai/api/v1/chat/completions"],["Groq","https://api.groq.com/openai/v1/chat/completions"],["Google Gemini","https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"],["Ollama محلی","http://localhost:11434/v1/chat/completions"]];
+function rhythmCtx(k){const r=R[k];return "ریتم: "+r.n+"\nضربان: "+r.hr+"؛ "+(r.reg?"منظم":"نامنظم")+"؛ P: "+(r.p?"دارد":"مشخص نیست")+"؛ QRS: "+r.qrs+"\nویژگی نوار: "+r.d+"\nتحلیل: "+r.a.join("؛ ")+"\nمکانیسم: "+MECH[k]+"\nعلائم: "+r.s.join("؛ ")+"\nاتیولوژی: "+r.e.join("؛ ")+"\nدرمان (مرجع برنامه): "+r.t.join("؛ ")+"\nمنبع: "+r.src}
+function sysPrompt(){
+ const weak=keys.filter(isWeak).map(k=>R[k].n).slice(0,8).join("، ")||"هنوز دادهٔ کافی نیست";
+ return "تو مربی آموزشی آریتمی‌های قلبی در یک برنامهٔ فارسی هستی (طراح: دکتر مهدی همتی؛ استراتژی آموزشی SPICES). فقط به فارسی روان و کوتاه پاسخ بده.\nقوانین: ۱) فقط برای آموزش؛ تشخیص یا دستور درمان برای بیمار واقعی نده و در موارد اورژانسی بگو با اورژانس (۱۱۵ در ایران) تماس بگیرند. ۲) برای دوزها و الگوریتم‌ها فقط به «مرجع برنامه» زیر و راهنماهای AHA/ESC تکیه کن؛ اگر مطمئن نیستی صریح بگو و حدس نزن. ۳) اگر پرسش بی‌ربط به قلب و آموزش پزشکی بود، مؤدبانه برگردان. ۴) هنگام ساخت سؤال آزمونی: صورت سؤال، ۴ گزینه، پاسخ درست و توضیح کوتاه بده.\nریتم در حال مشاهدهٔ کاربر:\n"+rhythmCtx(lk)+"\nنقاط ضعف کاربر: "+weak}
+function addMsg(role,text){chat.push({role:role,content:text});const d=document.createElement("div");d.className="msg "+(role==="user"?"me":"bot");d.textContent=text;const box=$("chatlog");if(box){box.appendChild(d);box.scrollTop=box.scrollHeight}return d}
+function hdrs(c){const h={"Content-Type":"application/json"};if(c.key)h["Authorization"]="Bearer "+c.key;return h}
+const okUrl=u=>/^https?:\/\/\S+/i.test(u);
+function extractText(j){
+ if(!j||typeof j!=="object")return null;
+ const tx=v=>typeof v==="string"?v:(Array.isArray(v)?v.map(p=>p&&(p.text||(p.content&&typeof p.content==="string"&&p.content)||"")).join(""):null);
+ if(Array.isArray(j.choices)&&j.choices.length){const c=j.choices[0]||{},m=c.message||c.delta||{};
+  let t=tx(m.content);if(t===null&&typeof m.reasoning_content==="string")t="";if(t===null&&typeof c.text==="string")t=c.text;return t===null?"":t}
+ if(Array.isArray(j.content)){const t=tx(j.content);if(t!==null)return t}
+ if(j.message&&j.message.content!==undefined){const t=tx(j.message.content);if(t!==null)return t}
+ if(typeof j.output_text==="string")return j.output_text;
+ if(Array.isArray(j.output)){return j.output.map(o=>tx(o&&o.content)||"").join("")}
+ if(Array.isArray(j.candidates)&&j.candidates[0]&&j.candidates[0].content&&Array.isArray(j.candidates[0].content.parts))return j.candidates[0].content.parts.map(p=>p.text||"").join("");
+ if(typeof j.response==="string")return j.response;
+ if(typeof j.text==="string")return j.text;
+ if(typeof j.result==="string")return j.result;
+ return null}
+function errMsg(j){if(!j||typeof j!=="object")return "";const e=j.error;if(typeof e==="string")return e;if(e&&typeof e==="object")return e.message||e.code||JSON.stringify(e).slice(0,160);if(typeof j.message==="string")return j.message;if(typeof j.detail==="string")return j.detail;return ""}
+async function postChat(c,body,signal){
+ let b=Object.assign({},body),r;
+ for(let i=0;i<3;i++){
+  const res=await fetch(c.url,{method:"POST",signal:signal,headers:hdrs(c),body:JSON.stringify(b)});
+  const raw=await res.text();let j=null;try{j=JSON.parse(raw)}catch(e){}
+  r={ok:res.ok,status:res.status,raw:raw,j:j};
+  if(res.status===400||res.status===422){const m=(errMsg(j)||raw).toLowerCase();
+   if(m.indexOf("max_tokens")>-1&&b.max_tokens!==undefined){b.max_completion_tokens=b.max_tokens;delete b.max_tokens;continue}
+   if(m.indexOf("temperature")>-1&&b.temperature!==undefined){delete b.temperature;continue}}
+  break}
+ return r}
+function diagnose(r,c){
+ const e=errMsg(r.j);if(e)return "سرویس به‌جای پاسخ، خطا برگرداند: "+e.slice(0,200);
+ const raw=(r.raw||"").trim();
+ if(/^<(!doctype|html|\?xml)/i.test(raw))return "نشانی به یک صفحهٔ وب (HTML) اشاره می‌کند، نه به API. نشانی کامل Endpoint را (معمولاً با /chat/completions در انتها) وارد کنید.";
+ let h="قالب پاسخ شناخته نشد. ابتدای پاسخ: «"+raw.slice(0,140).replace(/\s+/g," ")+"»";
+ if(!/chat\/completions/i.test(c.url))h+=" — نشانی شما به /chat/completions ختم نمی‌شود؛ احتمالاً Endpoint ناقص یا نادرست است.";
+ else h+=" — سرویس شما احتمالاً با قالب OpenAI سازگار نیست؛ از آدرس سازگار با OpenAI یا یک سرویس واسط (مثل OpenRouter) استفاده کنید.";
+ return h}
+async function askAI(text){
+ if(busy||!text.trim())return;
+ if(!okUrl(AC.url)||!AC.model){addMsg("assistant","هنوز هوش مصنوعی تنظیم نشده است. «راهنمای اتصال» را بخوانید، نشانی و نام مدل (و در صورت نیاز کلید) را وارد کنید، «تست اتصال» بزنید و ذخیره کنید. بدون تنظیم می‌توانید از «مربی آفلاین» استفاده کنید.");return}
+ busy=true;addMsg("user",text);const wait=addMsg("assistant","در حال پاسخ…");chat.pop();
+ try{
+  const msgs=[{role:"system",content:sysPrompt()}].concat(chat.slice(-8));
+  const r=await postChat(AC,{model:AC.model,messages:msgs,temperature:.3});
+  if(!r.ok)throw new Error("خطا "+r.status+(errMsg(r.j)?": "+errMsg(r.j).slice(0,160):""));
+  const out=extractText(r.j);
+  if(out===null)throw new Error(diagnose(r,AC));
+  const fin=out||"(پاسخ خالی دریافت شد؛ دوباره امتحان کنید یا مدل دیگری انتخاب کنید.)";
+  wait.textContent=fin;chat.push({role:"assistant",content:fin});
+ }catch(e){wait.textContent="اتصال ناموفق بود: "+(e.message||e);wait.classList.add("err")}
+ busy=false}
+function readCfg(){const g=id=>{const e=$(id);return e&&typeof e.value==="string"?e.value.trim():null};return{url:g("aiurl")!==null?g("aiurl"):AC.url,model:g("aimodel")!==null?g("aimodel"):AC.model,key:g("aikey")!==null?g("aikey"):AC.key}}
+function setConn(cls,txt){connSt={cls:cls,txt:txt};const e=$("aistat");if(e){e.className="aistat "+cls;e.textContent=txt}}
+async function testConn(){
+ if(busy)return;const c=readCfg();
+ if(!c.url){setConn("err","نشانی سرویس خالی است. از «راهنمای اتصال» یک نمونه را بزنید یا نشانی خودتان را وارد کنید.");return}
+ if(!okUrl(c.url)){setConn("err","نشانی باید با https:// (یا http:// برای سرور محلی) شروع شود.");return}
+ if(!c.model){setConn("err","نام مدل خالی است؛ آن را از پنل سرویس خود کپی کنید.");return}
+ busy=true;setConn("wait","در حال آزمایش اتصال…");
+ const t0=Date.now(),ctl=typeof AbortController!=="undefined"?new AbortController():null,tm=setTimeout(()=>{if(ctl)ctl.abort()},20000);
+ try{
+  const r=await postChat(c,{model:c.model,messages:[{role:"user",content:"ping"}],max_tokens:16},ctl?ctl.signal:undefined);
+  const ms=Date.now()-t0;
+  if(r.ok){
+   if(extractText(r.j)!==null)setConn("ok","اتصال برقرار است ("+ms+" میلی‌ثانیه). برای استفاده، «ذخیره» را بزنید.");
+   else setConn("err",diagnose(r,c))}
+  else{
+   const m=errMsg(r.j);
+   const why=r.status===401||r.status===403?"کلید API نامعتبر یا بدون دسترسی است (یا این سرویس کلید می‌خواهد).":r.status===404?"نشانی یا نام مدل اشتباه است.":r.status===429?"سهمیه یا محدودیت نرخ پر شده است.":r.status>=500?"خطای سمت سرور سرویس.":"درخواست پذیرفته نشد.";
+   setConn("err","خطا "+r.status+": "+why+(m?" ("+m.slice(0,140)+")":""))}
+ }catch(e){setConn("err",e&&e.name==="AbortError"?"پاسخی در ۲۰ ثانیه نیامد (زمان‌گذشت).":"ارتباط برقرار نشد: اینترنت، نشانی یا مجوز CORS سرویس را بررسی کنید.")}
+ clearTimeout(tm);busy=false}
+function coach(){
+ const weak=keys.filter(isWeak),due=keys.filter(isDue).filter(k=>!weak.includes(k)),fresh=keys.filter(k=>!P.st[k]||!P.st[k].s);
+ const acc=P.a?Math.round(P.c/P.a*100):0;let t="تحلیل آفلاین پیشرفت شما\nپاسخ‌ها: "+P.a+" | دقت: "+acc+"٪ | مسلط: "+keys.filter(isMast).length+" از "+keys.length+"\n";
+ if(!P.a){t+="هنوز آزمونی نداده‌اید. پیشنهاد: از سطح ۱ شروع کنید، هر ریتم را در تب «تحلیل» بخوانید و سپس آزمون سطح ۱ را بزنید."}
+ else{
+  if(weak.length)t+="\nاولویت اول (ضعیف): "+weak.slice(0,6).map(k=>R[k].n).join("، ");
+  if(due.length)t+="\nمرور موعددار: "+due.slice(0,6).map(k=>R[k].n).join("، ");
+  if(fresh.length)t+="\nهنوز نیازموده‌اید: "+fresh.slice(0,5).map(k=>R[k].n).join("، ")+(fresh.length>5?" و "+(fresh.length-5)+" مورد دیگر":"");
+  const lvStat=LV.map((l,i)=>({i:i+1,m:l[1].filter(isMast).length/l[1].length})).sort((a,b)=>a.m-b.m)[0];
+  t+="\nضعیف‌ترین سطح: سطح "+lvStat.i+" — آزمون همین سطح را تمرین کنید.";
+  t+="\nنکته: برای هر ریتم ابتدا «P، QRS، RR، نسبت P به QRS» را بخوانید و بعد گزینه را انتخاب کنید."}
+ return t}
+function renderAI(){
+ const q=["این ریتم را ساده توضیح بده","یک سؤال آزمونی از این ریتم بساز","تفاوت این ریتم با ریتم‌های مشابه","چرا آتروپین یا شوک در این ریتم اندیکاسیون دارد یا ندارد؟"];
+ $("s-ai").innerHTML='<div class="card"><h2>مربی هوش مصنوعی</h2><p class="note">ریتم فعلی: <b>'+esc(R[lk].n)+'</b>. این بخش با هر هوش مصنوعی سازگار با OpenAI کار می‌کند؛ سرویس را خودتان انتخاب می‌کنید. پاسخ‌ها ممکن است اشتباه باشند و فقط آموزشی‌اند.</p>'+
+ '<div class="connrow"><button class="mini" id="aitest" style="margin:0">🔌 تست اتصال</button><span id="aistat" class="aistat">تنظیم نشده</span></div>'+
+ '<div class="rl">'+q.map(x=>'<button class="rb" data-ask="'+esc(x)+'">'+esc(x)+'</button>').join("")+'<button class="rb" id="coach">🧠 مربی آفلاین (بدون اینترنت)</button></div>'+
+ '<div id="chatlog" class="chatlog"></div><div class="row2"><input id="aiq" class="inp" placeholder="پرسش خود را بنویسید…" enterkeyhint="send"><button id="aisend" class="mini" style="margin:0;flex:0 0 76px">ارسال</button></div></div>'+
+ '<details class="card" id="aiset"><summary>تنظیمات اتصال</summary>'+
+ '<label class="lbl">نشانی سرویس (Endpoint)</label><input id="aiurl" class="inp" dir="ltr" placeholder="https://…/v1/chat/completions" value="'+esc(AC.url)+'">'+
+ '<label class="lbl">نام مدل</label><input id="aimodel" class="inp" dir="ltr" placeholder="نام مدل را از پنل سرویس کپی کنید" value="'+esc(AC.model)+'">'+
+ '<label class="lbl">کلید API (برای مدل‌های محلی اختیاری)</label><input id="aikey" class="inp" dir="ltr" type="password" autocomplete="off" placeholder="کلید سرویس" value="'+esc(AC.key)+'">'+
+ '<div class="rl"><button class="mini" id="aitest2">🔌 تست اتصال</button><button class="mini" id="aisave">ذخیره</button><button class="mini dng" id="aiclr">پاک‌کردن همهٔ فیلدها</button></div></details>'+
+ '<details class="card" id="aiguide"><summary>راهنمای اتصال هوش مصنوعی</summary>'+
+ '<p class="note">هیچ سرویسی از پیش انتخاب نشده است. هر هوش مصنوعی‌ای که از قالب «OpenAI Chat Completions» پشتیبانی کند، قابل استفاده است.</p>'+
+ '<ol class="gl"><li>سرویس دلخواه را انتخاب کنید و در پنل آن یک کلید API بسازید (برای مدل محلی لازم نیست).</li>'+
+ '<li>نشانی کامل Endpoint را وارد کنید؛ معمولاً به <span dir="ltr">/chat/completions</span> ختم می‌شود. می‌توانید یکی از نمونه‌های زیر را بزنید تا فقط نشانی پر شود.</li>'+
+ '<li>نام مدل را دقیقاً مطابق مستندات یا پنل سرویس وارد کنید (نام‌ها مدام تغییر می‌کنند، پس پیش‌فرض نگذاشته‌ایم).</li>'+
+ '<li>کلید را وارد کنید و «تست اتصال» را بزنید. پیام سبز یعنی آماده‌اید.</li>'+
+ '<li>«ذخیره» را بزنید؛ سپس در بالای صفحه چت کنید.</li></ol>'+
+ '<div class="rl">'+PRESETS.map(p=>'<button class="rb" data-url="'+esc(p[1])+'">'+esc(p[0])+'</button>').join("")+'</div>'+
+ '<h3>اگر پیام «قالب پاسخ شناخته نشد» دیدید</h3><ul><li>نشانی را بررسی کنید: باید Endpoint کامل چت باشد (مثلاً با <span dir="ltr">/chat/completions</span> تمام شود)، نه آدرس اصلی سایت یا فقط <span dir="ltr">/v1</span>.</li><li>سرویس‌هایی با API اختصاصی (بدون قالب OpenAI) مستقیم کار نمی‌کنند؛ از نشانی سازگار با OpenAI همان سرویس یا از یک سرویس واسط استفاده کنید.</li><li>پیام تست، ابتدای پاسخ واقعی سرور را نشان می‌دهد؛ آن را بخوانید تا علت مشخص شود.</li></ul>'+
+ '<p class="note">نکته‌ها: نشانی‌های بالا فقط نمونه‌اند و ممکن است تغییر کنند؛ مستندات سرویس را بررسی کنید. اگر سرویس از مرورگر پذیرفته نشود (CORS)، از پروکسی استفاده کنید. مدل‌های محلی (Ollama، LM Studio) باید CORS را فعال داشته باشند و برخی مرورگرها (به‌ویژه سافاری) اتصال http از صفحهٔ https را مسدود می‌کنند.</p>'+
+ '<p class="note">حریم خصوصی: تنظیمات فقط در همین مرورگر ذخیره می‌شود و درخواست‌ها مستقیم به سرویس انتخابی شما می‌روند. در دستگاه‌های عمومی کلید وارد نکنید. هرگز اطلاعات هویتی بیمار واقعی را وارد نکنید.</p></details>';
+ if(connSt)setConn(connSt.cls,connSt.txt);
+ const box=$("chatlog");chat.forEach(m=>{const d=document.createElement("div");d.className="msg "+(m.role==="user"?"me":"bot");d.textContent=m.content;box.appendChild(d)});box.scrollTop=box.scrollHeight}
+$("s-ai").onclick=e=>{const t=e.target,d=t.dataset;
+ if(d&&d.ask){askAI(d.ask);return}
+ if(d&&d.url){const u=$("aiurl");if(u)u.value=d.url;const s=$("aiset");if(s)s.open=true;setConn("","نشانی پر شد؛ نام مدل و کلید را وارد کنید.");return}
+ if(t.id==="aisend"){const i=$("aiq"),v=i.value;i.value="";askAI(v);return}
+ if(t.id==="aitest"||t.id==="aitest2"){testConn();return}
+ if(t.id==="coach"){addMsg("user","تحلیل پیشرفت من");addMsg("assistant",coach());return}
+ if(t.id==="aisave"){AC=readCfg();try{localStorage.setItem(AK,JSON.stringify(AC))}catch(x){}t.textContent="ذخیره شد";return}
+ if(t.id==="aiclr"){AC={url:"",model:"",key:""};try{localStorage.setItem(AK,JSON.stringify(AC))}catch(x){}["aiurl","aimodel","aikey"].forEach(i=>{const e=$(i);if(e)e.value=""});setConn("","تنظیم نشده");t.textContent="پاک شد"}};
+$("s-ai").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="aiq"){e.preventDefault();const v=e.target.value;e.target.value="";askAI(v)}});
+function renderProg(){
+ const seen=keys.filter(k=>P.st[k]&&P.st[k].s>0).length,mast=keys.filter(isMast).length,acc=P.a?Math.round(P.c/P.a*100):0,pct=Math.round(mast/keys.length*100);
+ let h='<div class="pgtop"><svg viewBox="0 0 80 80" class="ring"><circle cx="40" cy="40" r="34" class="rbg"></circle><circle cx="40" cy="40" r="34" class="rfg" style="stroke-dasharray:213.6;stroke-dashoffset:'+(213.6*(1-pct/100)).toFixed(1)+'"></circle><text x="40" y="45" text-anchor="middle">'+pct+'٪</text></svg><div class="stats"><div><b>'+P.a+'</b><span>پاسخ</span></div><div><b>'+acc+'٪</b><span>دقت</span></div><div><b>'+mast+'/'+keys.length+'</b><span>مسلط</span></div></div></div>';
+ LV.forEach((l,i)=>{const m=l[1].filter(isMast).length;h+='<div class="lvh"><span>'+l[0]+'</span><span>'+m+'/'+l[1].length+'</span></div><div class="bar"><i style="width:'+Math.round(m/l[1].length*100)+'%;background:'+LVC[i]+'"></i></div>'});
+ const need=[...new Set(keys.filter(isDue).concat(keys.filter(isWeak)))];
+ h+='<h2>نیازمند مرور</h2>'+(need.length?'<div class="rl">'+need.map(k=>'<button class="rb" data-k="'+k+'">'+R[k].n+'</button>').join("")+'</div>':'<p class="note">فعلاً موردی نیست.</p>');
+ h+='<div class="rl"><button class="mini" data-q="weak">تمرین نقاط ضعف</button><button class="mini" data-q="due">مرور موعددار</button><button class="mini" id="cp">کپی گزارش</button><button class="mini dng" id="rs">پاک‌کردن پیشرفت</button></div><p class="note">'+seen+' ریتم دست‌کم یک بار دیده شده است. «مسلط» یعنی چند پاسخ درست پیاپی. داده‌ها فقط در همین مرورگر ذخیره می‌شوند.</p>';
+ $("s-prog").innerHTML=h}
+$("s-prog").onclick=e=>{const d=e.target.dataset;
+ if(d.k){showSec("learn");showLearn(d.k)}else if(d.q){showSec("quiz");startQuiz(d.q)}
+ else if(e.target.id==="cp"){const t="گزارش پیشرفت: "+P.a+" پاسخ، دقت "+(P.a?Math.round(P.c/P.a*100):0)+"٪، مسلط: "+keys.filter(isMast).length+"/"+keys.length;try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t)}catch(x){}e.target.textContent="کپی شد"}
+ else if(e.target.id==="rs"){if(confirm("پیشرفت پاک شود؟")){P={st:{},a:0,c:0};save();buildSel();renderProg()}}};
+const DEF={name:"دکتر مهدی همتی",role:"متخصص آموزش پزشکی",city:"تهران، ایران",bio:"متخصص آموزش پزشکی؛ طراح این شبیه‌ساز آموزشی برای تمرین تشخیص و مدیریت آریتمی‌های قلبی.",email:"hemati.edc@gmail.com",phone:"09123067992",tg:"plake10"};
+function renderAbout(){const p=DEF;
+ $("s-about").innerHTML='<div class="profile-card"><div class="profile-top"><img class="avatar" src="'+IMG+'" alt=""><div><h2 class="profile-name">'+p.name+'</h2><div class="profile-role">'+p.role+'</div><div class="profile-city">📍 '+p.city+'</div></div></div><div class="profile-bio"><h3>دربارهٔ من</h3><p>'+p.bio+'</p></div><div class="contacts"><a href="mailto:'+p.email+'">✉ '+p.email+'</a><a href="tel:'+p.phone+'">☎ '+p.phone+'</a><a href="https://t.me/'+p.tg+'" target="_blank" rel="noopener">✈ Telegram: @'+p.tg+'</a></div></div>'+
+ '<div class="card"><h2>استراتژی آموزشی SPICES</h2>'+ul([
+ "<b>S دانشجومحور:</b> انتخاب مسیر، نشانه‌گذاری، خودارزیابی اطمینان و پیشرفت شخصی",
+ "<b>P مسئله‌محور:</b> کیس‌های بالینی با تصمیم‌گیری گام‌به‌گام",
+ "<b>I یکپارچه:</b> برای هر ریتم نوار، مکانیسم فیزیولوژیک، اتیولوژی و درمان در کنار هم",
+ "<b>C جامعه‌نگر:</b> تب جامعه‌نگر: علائم هشدار، تماس با اورژانس، CPR و AED",
+ "<b>E انتخابی:</b> فیلتر مسیر (برادی‌آریتمی، تاکی‌آریتمی، ایست قلبی) و آزمون سفارشی",
+ "<b>S نظام‌مند:</b> ۵ سطح با اهداف یادگیری، آزمون و مرور با فاصله‌گذاری"])+'</div>'}
+let dip=null;
+function showInst(msg,canInstall){if(P.nohint)return;$("instt").textContent=msg;$("instb").style.display=canInstall?"inline-block":"none";$("inst").style.display="flex"}
+try{
+ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dip=e;showInst("برنامه را روی گوشی نصب کنید تا بدون اینترنت هم کار کند.",true)});
+ window.addEventListener("appinstalled",()=>{$("inst").style.display="none"});
+ const ua=navigator.userAgent||"",isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ const standalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
+ if(isIOS&&!standalone)showInst("برای نصب در آیفون: دکمهٔ اشتراک‌گذاری (Share) را بزنید و Add to Home Screen را انتخاب کنید.",false);
+}catch(e){}
+$("instb").onclick=()=>{if(dip){dip.prompt();dip=null}};
+$("instx").onclick=()=>{$("inst").style.display="none";P.nohint=1;save()};
+try{if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}catch(e){}
+$("ttl").textContent="شبیه ساز آریتمی های قلبی";
+buildSel();renderAbout();showLearn("nsr");requestAnimationFrame(frame);
+</script></body></html>
